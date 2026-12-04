@@ -18,6 +18,15 @@ Atualizado em 04/12/2026. Publicação e troca do apontamento do domínio autori
 4. Adicionar domínio principal e `www` ao projeto e usar os registros exatos apresentados pela Vercel. Registrar os valores DNS anteriores para eventual reversão; preservar MX e demais registros de e-mail.
 5. Remover somente o vínculo antigo confirmado e aplicar os apontamentos novos. Validar domínio, HTTPS e redirecionamento entre principal e `www`.
 
+## Estado da execução
+
+- Repositório privado criado, código enviado à `main` e presença dos arquivos confirmada no GitHub. Commit inicial: `95f55d9`.
+- A importação foi aberta na Vercel, que reconheceu repositório, branch e framework Vite. A tela exige Pro para continuar; nenhum projeto ou deploy foi concluído.
+- O serviço inspecionado no projeto `desirable-dream` mostra somente `winfrabrmonitorhwn.up.railway.app` em Public networking, sem o domínio próprio. Nenhum vínculo foi removido.
+- Nenhum registro DNS foi alterado. A Hostinger continuou retornando erro no painel do domínio, inclusive após recarregar e tentar a entrada geral de DNS.
+- Consulta pública ao Google DNS retornou `Status: 2` (SERVFAIL), informando recusa de consulta pelos servidores autoritativos. É necessário conferir a zona/delegação no provedor; não inferir valores novos de DNS a partir desse erro.
+- Chat separado de controle de finanças criado no projeto local `F:\winfra-rafael`, cujo remote é `winfrabria/Controle-Finan-as-Rafa`. Nenhum código ou serviço financeiro foi alterado.
+
 ## Impedimentos constatados
 
 - A equipe Vercel está no plano Hobby. A documentação restringe esse plano a uso pessoal não comercial e não permite a importação de repositório privado de organização. Nenhum upgrade, teste pago ou contratação foi autorizado.
@@ -26,7 +35,7 @@ Atualizado em 04/12/2026. Publicação e troca do apontamento do domínio autori
 
 ## Verificação local
 
-`npm run build:vercel` passou em 04/12/2026. Orçamento inicial gzip: JavaScript 83.032 bytes e CSS 10.176 bytes, abaixo dos limites de 92.160 e 12.288 bytes. Isso valida o pacote local; não comprova publicação ou DNS.
+`npm run build:vercel` passou em 04/12/2026, inclusive em uma cópia limpa do commit `95f55d9`, após `npm ci`. Orçamento inicial gzip: JavaScript 83.032 bytes e CSS 10.176 bytes, abaixo dos limites de 92.160 e 12.288 bytes. A cópia de verificação está em `otica/qa/publicacao-20261204/checkout`, ignorada pelo Git. Isso valida o pacote local no Windows; não comprova build Linux, publicação ou DNS.
 
 ## Documentação
 

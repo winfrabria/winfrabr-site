@@ -1,6 +1,6 @@
 # Publicar a WinfraBR pelo GitHub e pela Vercel
 
-Preparado em 30/11/2026. Nenhum repositório remoto, deploy ou registro DNS foi criado nesta etapa.
+Preparado em 30/11/2026, atualizado em 04/12/2026. O código já foi enviado ao repositório privado [winfrabria/winfrabr-site](https://github.com/winfrabria/winfrabr-site). A importação na Vercel aguarda decisão sobre o plano Pro. Nenhum deploy ou registro DNS foi criado. Estado e pendências em [PLANO-PUBLICACAO-20261204.md](PLANO-PUBLICACAO-20261204.md).
 
 ## Qual pasta enviar
 
@@ -38,11 +38,11 @@ Confira os arquivos antes do primeiro commit. Depois:
 
 ```powershell
 git commit -m "Prepara site aprovado da WinfraBR"
-git remote add origin https://github.com/SUA-CONTA/winfrabr-site.git
+git remote add origin https://github.com/winfrabria/winfrabr-site.git
 git push -u origin main
 ```
 
-Substitua `SUA-CONTA` pelo proprietário real do repositório. Se o Git pedir identidade, configure seu nome e e-mail de autor antes do commit. Esses comandos são para este primeiro envio; não recrie o repositório nem o remote se eles já existirem quando for publicar.
+O repositório e o remote acima já foram criados em 04/12/2026. Esses comandos documentam o primeiro envio: não repita a inicialização nem recrie o remote. Em novas máquinas, clone o repositório existente.
 
 ## Passo 2 — Vercel
 

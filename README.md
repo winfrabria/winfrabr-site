@@ -1,5 +1,9 @@
 # Projeto Site — WinfraBR
 
+## Publicação — 04/12/2026
+
+Código enviado ao repositório privado [winfrabria/winfrabr-site](https://github.com/winfrabria/winfrabr-site). Instalação e build de publicação passaram também em uma cópia limpa do commit. A Vercel reconhece o projeto, mas exige Pro para importar o repositório privado da organização. Deploy e DNS ainda estão pendentes; o briefing permanece somente como prévia. Consulte o [plano de publicação e estado atual](docs/PLANO-PUBLICACAO-20261204.md).
+
 ## Preparação para GitHub e Vercel — 30/11/2026
 
 A publicação da composição final está configurada em `vercel.json`. Na raiz desta pasta, execute `npm ci` e `npm run build:vercel`; a saída é `dist-vercel`, com o site em `/`. `npm run preview:vercel` abre o pacote local na porta 4397. O build histórico e as prévias de comparação continuam preservados. [Roteiro completo de GitHub, Vercel e domínio](docs/PUBLICAR-VERCEL.md).
