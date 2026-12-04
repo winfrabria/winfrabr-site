@@ -25,12 +25,19 @@ const routes = [
   ["contato", "Contato"],
 ];
 const requestedMotion = new URLSearchParams(location.search).get("motion");
+const motionPreferenceKey = "winfrabr:motion";
+function savedMotion() {
+  try {
+    const preference = localStorage.getItem(motionPreferenceKey);
+    return preference === "on" ? true : preference === "off" ? false : null;
+  } catch {
+    return null;
+  }
+}
 function initialMotion() {
-  return (
-    requestedMotion === "full" ||
-    (requestedMotion !== "off" &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches)
-  );
+  if (requestedMotion === "full") return true;
+  if (requestedMotion === "off") return false;
+  return savedMotion() ?? !matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 function Header({ openBrief }) {
   const [menu, setMenu] = useState(false),
@@ -108,7 +115,7 @@ function Header({ openBrief }) {
 }
 export default function App({ abertura: Abertura, metodo: MetodoPagina = Metodo }) {
   const [motion, setMotion] = useState(initialMotion),
-    manual = useRef(false);
+    manual = useRef(savedMotion() !== null);
   const [brief, setBrief] = useState(false),
     [draft, setDraft] = useState(emptyDraft),
     [step, setStep] = useState(0);
@@ -176,7 +183,14 @@ export default function App({ abertura: Abertura, metodo: MetodoPagina = Metodo 
         motion={motion}
         toggleMotion={() => {
           manual.current = true;
-          setMotion((v) => !v);
+          const nextMotion = !motion;
+          setMotion(nextMotion);
+          try {
+            // Remember only this explicit preference, never briefing answers.
+            localStorage.setItem(motionPreferenceKey, nextMotion ? "on" : "off");
+          } catch {
+            // The control still works when browser storage is unavailable.
+          }
         }}
       />
       {brief && (
