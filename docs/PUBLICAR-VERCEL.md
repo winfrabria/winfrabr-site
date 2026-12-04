@@ -1,6 +1,6 @@
 # Publicar a WinfraBR pelo GitHub e pela Vercel
 
-Preparado em 30/11/2026, atualizado em 04/12/2026. O código já foi enviado ao repositório privado [winfrabria/winfrabr-site](https://github.com/winfrabria/winfrabr-site). A importação na Vercel aguarda decisão sobre o plano Pro. Nenhum deploy ou registro DNS foi criado. Estado e pendências em [PLANO-PUBLICACAO-20261204.md](PLANO-PUBLICACAO-20261204.md).
+Preparado em 30/11/2026, atualizado em 04/12/2026. O código está no repositório público [winfrabria/winfrabr-site](https://github.com/winfrabria/winfrabr-site), e o site está publicado em [winfrabr-site.vercel.app](https://winfrabr-site.vercel.app/). Os domínios personalizados foram cadastrados na Vercel; seus registros DNS ainda não foram alterados. Estado e pendências em [PLANO-PUBLICACAO-20261204.md](PLANO-PUBLICACAO-20261204.md).
 
 ## Qual pasta enviar
 
@@ -25,7 +25,7 @@ Abra `http://127.0.0.1:4397/`. A versão aprovada abre em `/`, como vai abrir no
 
 ## Passo 1 — GitHub
 
-Crie um repositório privado vazio, por exemplo `winfrabr-site`, na conta ou organização que deve ser dona do site. Não inicialize esse repositório remoto com README, licença ou gitignore, pois eles já fazem parte do projeto local. Autentique-se no GitHub e execute:
+O repositório `winfrabria/winfrabr-site` já existe e foi tornado público com autorização do proprietário. Os comandos abaixo registram o primeiro envio a um repositório vazio; não precisam ser repetidos neste projeto:
 
 ```powershell
 Set-Location -LiteralPath 'F:\Fabrica de Software WINFRA\Projeto Site'
@@ -46,7 +46,7 @@ O repositório e o remote acima já foram criados em 04/12/2026. Esses comandos 
 
 ## Passo 2 — Vercel
 
-No painel da Vercel, use **Add New → Project**, conecte o GitHub e importe `winfrabr-site`. Como a raiz do repositório é `Projeto Site`, deixe **Root Directory** na raiz (`./`).
+O projeto [winfrabr-site](https://vercel.com/winfrabr-5508s-projects/winfrabr-site) já foi importado. Para uma nova instalação, use **Add New → Project**, conecte o GitHub e importe o repositório. Como a raiz do repositório é `Projeto Site`, deixe **Root Directory** na raiz (`./`).
 
 O arquivo `vercel.json` já define:
 
@@ -62,6 +62,8 @@ Esta versão não exige variáveis de ambiente. Faça o deploy e confira primeir
 ## Passo 3 — Domínio existente
 
 No projeto da Vercel, abra **Settings → Domains**, adicione o domínio e, se desejado, a versão `www`. Defina qual será o endereço principal. No provedor que controla o DNS, aplique **os registros exatos apresentados pela Vercel para esse projeto**. Não é necessário transferir a compra do domínio para a Vercel.
+
+Neste projeto, `winfrabr.com.br` e `www.winfrabr.com.br` já foram adicionados. O endereço principal será `www`, com redirecionamento 308 do domínio sem `www`. A Vercel ainda mostra **Invalid Configuration** nos dois, pois falta configurar o DNS. Os valores apresentados em 04/12/2026 estão no [registro de publicação](PLANO-PUBLICACAO-20261204.md#domínio-pendente).
 
 Preserve os registros de e-mail, como MX, SPF, DKIM e DMARC. Se o domínio já atende outro site, alterar o apontamento troca o site servido nesse endereço. Depois da validação do domínio, confira HTTPS, endereço principal, versão `www`, navegação por âncoras, imagens e briefing.
 
