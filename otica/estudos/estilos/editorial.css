@@ -1,0 +1,113 @@
+
+.nt-hero-editorial h1 {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  font-size: clamp(56px, 6.8vw, 116px);
+}
+.nt-hero-editorial .nt-palco {
+  height: clamp(270px, 29vw, 455px);
+  margin: -4px -35px -8px;
+}
+.nt-hero-editorial .nt-hero-foot {
+  border-top: 1px solid #dbdbd7;
+  padding-top: 25px;
+  margin-top: 15px;
+}
+.nt-hero-editorial .nt-intro {
+  max-width: 410px;
+  font-size: 15px;
+}
+.nt-palco-editorial .nt-object-app {
+  top: 50px;
+  left: 845px;
+}
+.nt-clientes-editorial {
+  background: #f6f3ec;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  align-items: center;
+  gap: 50px;
+}
+.nt-clientes-editorial .nt-client-heading h2 {
+  font-size: 31px;
+  max-width: 200px;
+}
+.nt-clientes-editorial .nt-client-cell {
+  position: relative;
+  padding: 15px 5px;
+}
+.nt-clientes-editorial .nt-client-cell:after {
+  content: "";
+  width: 100%;
+  height: 1px;
+  background: #c6c4ba;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform-origin: left;
+  transition: background 0.4s;
+}
+.nt-clientes-editorial .nt-client-cell:hover:after {
+  background: #315df4;
+}
+.nt-clientes-editorial .nt-client-cell:hover .nt-logo {
+  transform: translateY(-5px);
+}
+@media (min-width: 1800px) {
+  .nt-hero-editorial .nt-palco {
+    height: 520px;
+  }
+  .nt-hero-editorial h1 {
+    font-size: 135px;
+  }
+}
+@media (max-width: 1100px) {
+  .nt-clientes-editorial {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .nt-clientes-editorial .nt-client-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+  }
+  .nt-clientes-editorial .nt-client-heading h2 {
+    max-width: none;
+    margin: 0;
+    font-size: 25px;
+  }
+  .nt-clientes-editorial .nt-client-heading > p {
+    max-width: 175px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .nt-hero-editorial h1 {
+    text-align: left;
+    font-size: clamp(49px, 10.5vw, 76px);
+  }
+  .nt-hero-editorial .nt-palco {
+    height: clamp(220px, 49vw, 350px);
+    margin: 0 -32px -3px;
+  }
+  .nt-hero-editorial .nt-hero-foot {
+    padding-top: 23px;
+  }
+  .nt-hero-editorial .nt-intro {
+    font-size: 14px;
+  }
+  .nt-clientes-editorial .nt-client-heading {
+    display: block;
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 370px) {
+  .nt-hero-editorial h1 {
+    font-size: 47px;
+  }
+  .nt-clientes-editorial .nt-client-heading h2 {
+    font-size: 29px !important;
+  }
+}

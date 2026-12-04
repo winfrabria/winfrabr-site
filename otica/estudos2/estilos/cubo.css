@@ -1,0 +1,163 @@
+
+.nv-cubo {
+  grid-template-columns: 1.05fr 1fr;
+  background: #fff;
+}
+.nv-cubo h1 {
+  font-size: clamp(51px, 5.6vw, 94px);
+}
+.nv-cube-space {
+  position: absolute;
+  inset: 0;
+  perspective: 1700px;
+  transform-style: preserve-3d;
+}
+.nv-cube {
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  left: 185px;
+  top: 92px;
+  transform-style: preserve-3d;
+  transform: rotateX(-15deg) rotateY(calc(var(--turn) - 28deg));
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.nv-cube:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #315df4;
+  transform: rotateX(90deg) translateZ(175px);
+  border: 1px solid #96aaff;
+}
+.nv-cube-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  background: #f9f8f3;
+  border: 1px solid #b8bfc9;
+  overflow: hidden;
+  transform: rotateY(0deg) translateZ(175px);
+  box-shadow: inset 0 0 35px #2d4eaa0c;
+}
+.nv-face-1 {
+  transform: rotateY(90deg) translateZ(175px);
+}
+.nv-face-2 {
+  transform: rotateY(180deg) translateZ(175px);
+}
+.nv-face-3 {
+  transform: rotateY(270deg) translateZ(175px);
+}
+.nv-cube-face > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+}
+.nv-cube-face span {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+.nv-cube-face strong {
+  font:
+    450 29px/1 Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.nv-cube-face .nv-mini {
+  transform: scale(0.51);
+  transform-origin: top left;
+  margin: 0 21px;
+}
+.nv-cube-face .nv-mini-apps {
+  transform: scale(0.55);
+  margin-left: 95px;
+}
+.nv-cube-shadow {
+  position: absolute;
+  left: 185px;
+  top: 445px;
+  width: 360px;
+  height: 30px;
+  background: #10192820;
+  filter: blur(18px);
+  border-radius: 50%;
+}
+.nv-services-cubo .nv-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 0;
+  gap: 13px;
+}
+.nv-services-cubo .nv-tabs button {
+  padding: 22px;
+  min-height: 110px;
+  border: 1px solid #deded6;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.nv-services-cubo .nv-tabs button > span:nth-of-type(2) {
+  grid-column: 1/-1;
+  font-size: 15px;
+  color: #15171a;
+}
+.nv-services-cubo .nv-tabs button > svg {
+  justify-self: end;
+  width: 26px;
+  height: 26px;
+}
+.nv-services-cubo .nv-tabs button[aria-selected="true"] {
+  background: #315df4;
+  color: white;
+  border-color: #315df4;
+  box-shadow: 0 6px #d5defb;
+}
+.nv-services-cubo .nv-tabs button[aria-selected="true"] span {
+  color: white;
+}
+.nv-services-cubo .nv-detail {
+  grid-template-columns: 1.3fr 0.7fr;
+  background: #f6f3ec;
+  padding: 30px;
+}
+.nv-services-cubo .nv-detail-copy {
+  order: 2;
+}
+.nv-services-cubo .nv-example {
+  order: 1;
+  background: #eae7de;
+}
+[data-motion="on"] .nv-scene[data-visible="yes"] .nv-cube-space {
+  animation: nv-breathe 6s ease-in-out infinite;
+}
+@media (max-width: 760px) {
+  .nv-cubo .nv-scene {
+    height: 340px;
+  }
+  .nv-services-cubo .nv-tabs {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    overflow: visible;
+  }
+  .nv-services-cubo .nv-tabs button {
+    min-width: 0;
+    min-height: 95px;
+    padding: 15px;
+  }
+  .nv-services-cubo .nv-tabs button > span:nth-of-type(2) {
+    font-size: 13px;
+  }
+  .nv-services-cubo .nv-detail {
+    display: flex;
+    padding: 22px 14px;
+    gap: 23px;
+  }
+  .nv-services-cubo .nv-detail-copy {
+    order: 1;
+  }
+  .nv-services-cubo .nv-example {
+    order: 2;
+  }
+}

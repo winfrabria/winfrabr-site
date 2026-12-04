@@ -1,0 +1,125 @@
+
+.nv-modulos {
+  background: #f6f3ec;
+  background-image:
+    linear-gradient(#19264008 1px, transparent 1px),
+    linear-gradient(90deg, #19264008 1px, transparent 1px);
+  background-size: 42px 42px;
+}
+.nv-module-board {
+  position: absolute;
+  left: 88px;
+  top: 80px;
+  display: grid;
+  grid-template-columns: 245px 245px;
+  gap: 14px;
+  transform: rotateX(37deg) rotateZ(-25deg);
+  transform-style: preserve-3d;
+}
+.nv-module {
+  position: relative;
+  width: 245px;
+  height: 195px;
+  background: #f8f7f3;
+  color: #15171a;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 23px;
+  box-shadow:
+    0 3px #d3d2ca,
+    0 7px #eeece4,
+    0 13px #b7b7ae,
+    12px 28px 30px #26375420;
+  transition:
+    transform 0.4s,
+    background 0.4s;
+}
+.nv-module > span:first-child {
+  font-size: 11px;
+  color: #848780;
+}
+.nv-module > svg {
+  width: 47px;
+  height: 47px;
+  stroke-width: 1;
+}
+.nv-module > strong {
+  font:
+    450 24px/1.2 Manrope,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.05em;
+}
+.nv-module.nv-selected {
+  background: #315df4;
+  color: white;
+  transform: translateZ(24px);
+  box-shadow:
+    0 3px #9bb0ff,
+    0 8px #5476ee,
+    0 15px #1b3eb6,
+    12px 28px 30px #26375430;
+}
+.nv-module.nv-selected > span {
+  color: #fff;
+}
+.nv-services-modulos {
+  background: #fff;
+}
+.nv-accordion > div {
+  border-top: 1px solid #dbddd5;
+}
+.nv-accordion > div:last-child {
+  border-bottom: 1px solid #dbddd5;
+}
+.nv-accordion h3 > button {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  width: 100%;
+  padding: 25px 0;
+  text-align: left;
+  font-size: 28px;
+  font-weight: 450;
+  letter-spacing: -0.04em;
+}
+.nv-accordion h3 > button > span:first-child {
+  font: 400 11px/1 Manrope;
+  color: #315df4;
+}
+.nv-accordion h3 > button > span:last-child {
+  margin-left: auto;
+  color: #315df4;
+  font-size: 24px;
+}
+.nv-accordion .nv-open h3 > button {
+  color: #315df4;
+}
+.nv-accordion .nv-detail {
+  padding: 5px 0 30px;
+}
+.nv-accordion .nv-detail-copy h3 {
+  font-size: 32px;
+}
+.nv-accordion .nv-detail-copy > .nv-eyebrow {
+  display: none;
+}
+[data-motion="on"] .nv-scene[data-visible="yes"] .nv-module-board {
+  animation: nv-breathe 6s ease-in-out infinite;
+}
+@media (max-width: 760px) {
+  .nv-modulos .nv-scene {
+    height: 310px;
+  }
+  .nv-accordion h3 > button {
+    font-size: 23px;
+    gap: 20px;
+    padding: 24px 0;
+  }
+  .nv-accordion .nv-detail-copy h3 {
+    font-size: 30px;
+  }
+}

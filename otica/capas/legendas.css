@@ -1,0 +1,111 @@
+.palco-legendas {
+  --legenda: #dde4ee;
+  background: radial-gradient(
+    ellipse at 40% 60%,
+    #576475,
+    #303d4d 70%,
+    #2c3442
+  );
+}
+.p-editor {
+  top: 8%;
+  left: 13%;
+  width: 70%;
+  transform: translateZ(-3cqw) rotateY(9deg) rotateZ(-4deg);
+  background: #1a202c;
+  border-color: #5b6579;
+}
+.p-editor .p-barra,
+.p-timeline {
+  background: #202836;
+  color: #eef0f5;
+  border-color: #4e596e;
+}
+.p-filme {
+  height: 29cqw;
+  background-size: cover;
+  background-position: 50% 45%;
+  position: relative;
+}
+.p-filme > span {
+  color: #fff;
+  text-shadow: 0 1px 4px #25231d;
+}
+.p-filme > b {
+  position: absolute;
+  bottom: 3.1cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.55cqw 0.9cqw;
+  color: #fff;
+  background: #151618e6;
+  font-size: 1.85cqw;
+  white-space: nowrap;
+}
+.p-timeline {
+  z-index: 2;
+  top: 60%;
+  left: 23%;
+  width: 65%;
+  padding: 1.3cqw 1.6cqw;
+  transform: translateZ(10cqw) rotateY(-7deg) rotateZ(2deg);
+}
+.p-timeline > div:first-child {
+  font-size: 1.55cqw;
+  padding-bottom: 0.8cqw;
+}
+.p-timeline > div:first-child span {
+  color: #c9d6ec;
+  font:
+    500 1.34cqw Consolas,
+    monospace;
+}
+.p-fotogramas {
+  height: 5.5cqw;
+  display: flex;
+  gap: 0.32cqw;
+}
+.p-fotogramas i {
+  flex: 1;
+  background-size: 180%;
+}
+.p-canal-cc {
+  display: flex;
+  gap: 0.8cqw;
+  align-items: center;
+  margin: 1cqw 0 0.2cqw;
+  font-size: 1.4cqw;
+}
+.p-canal-cc b {
+  border: 1px solid #c5d0e3;
+  padding: 0.15cqw 0.5cqw;
+  border-radius: 0.4cqw;
+}
+.p-canal-cc span {
+  padding: 0.4cqw 1cqw;
+  background: #465167;
+  border-radius: 0.3cqw;
+}
+.palco-legendas[data-ativo='true'] .p-canal-cc span {
+  background: #a7c0ff;
+  color: #14294f;
+}
+.p-agulha {
+  position: absolute;
+  inset: 3.4cqw auto 0.6cqw 14%;
+  width: 0.35cqw;
+  background: #c8d9ff;
+}
+.p-agulha::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -0.44cqw;
+  width: 1.25cqw;
+  height: 1.2cqw;
+  background: #c8d9ff;
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.palco-legendas[data-ativo='true'] .p-agulha {
+  left: 40%;
+}

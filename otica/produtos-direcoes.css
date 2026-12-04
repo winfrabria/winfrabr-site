@@ -1,0 +1,162 @@
+.aplicacao {
+  padding: 12px 15px;
+  background: white;
+  color: #1d2a3e;
+  border: 1px solid #bfc9d9;
+  border-radius: 7px;
+  font: 0.84rem/1.4 var(--body);
+}
+.aplicacao header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  border-bottom: 1px solid #ccd4de;
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+.aplicacao header b {
+  font-size: 1.4rem;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.aplicacao header span,
+.ficha-garrafa > div > span {
+  font-size: 0.72rem;
+}
+.aplicacao h4 {
+  font-size: 1.1rem;
+  letter-spacing: -0.035em;
+  margin: 5px 0;
+}
+.controles-app {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 0;
+}
+.controles-app button,
+.principal-app {
+  min-height: 32px;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font: 610 0.77rem var(--body);
+}
+.controles-app button {
+  border: 1px solid #b9c3d3;
+  background: white;
+  color: #2c394e;
+}
+.controles-app button[aria-pressed='true'],
+.principal-app {
+  background: #263d71;
+  color: white;
+  border-color: #263d71;
+}
+.aplicacao p[role='status'] {
+  font-size: 0.78rem;
+  margin-top: 5px;
+  line-height: 1.4;
+}
+.agenda-app {
+  width: min(100% - 16px, 256px);
+  margin: 8px auto;
+  border: 3px solid #38456c;
+  border-radius: 17px;
+}
+.agenda-app .principal-app {
+  width: 100%;
+  margin-top: 3px;
+}
+.revisao-app {
+  background: #fffdf7;
+}
+.folha-revisao {
+  padding: 7px 11px;
+  border-left: 2px solid #8a93a8;
+  background: #eeeee8;
+}
+.folha-revisao span {
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+.folha-revisao h4 {
+  font:
+    400 1.22rem/1.1 Georgia,
+    serif;
+}
+.folha-revisao strong {
+  display: block;
+  color: #4c5c49;
+  margin-block: 5px;
+  font-size: 0.8rem;
+}
+.revisao-app .principal-app {
+  margin-top: 7px;
+}
+.ficha-garrafa {
+  display: grid;
+  grid-template-columns: minmax(72px, 0.76fr) minmax(0, 1.24fr);
+  gap: 10px;
+  align-items: center;
+}
+.foto-garrafa {
+  height: 145px;
+  position: relative;
+  overflow: hidden;
+  background: #e3eaf1;
+  border-radius: 4px;
+}
+.foto-garrafa img {
+  position: absolute;
+  max-width: none;
+  height: 100%;
+  width: auto;
+  left: 50%;
+  transform: translateX(-37%);
+  clip-path: inset(0 49% 0 20%);
+}
+.busca-app form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.busca-app label {
+  flex: 1 1 150px;
+  font-size: 0.76rem;
+}
+.busca-app input {
+  display: block;
+  background: #fafbfe;
+  border: 1px solid #98a4b7;
+  border-radius: 4px;
+  padding: 6px 8px;
+  min-height: 36px;
+  width: 100%;
+  font-size: 0.9rem;
+}
+.busca-app .principal-app {
+  min-height: 36px;
+}
+.busca-app details {
+  border-top: 1px solid #c4cedc;
+  margin-top: 8px;
+}
+.busca-app summary {
+  padding: 6px 0;
+  color: #233e80;
+  cursor: pointer;
+  font-size: 0.79rem;
+}
+.busca-app blockquote {
+  margin: 2px 0 5px;
+  padding-left: 9px;
+  border-left: 2px solid #899dc2;
+}
+
+.bancada-fichas .produto-em-uso:has(.agenda-app) {
+  background: #d1dcff;
+  border-radius: 12px;
+}

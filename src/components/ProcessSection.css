@@ -1,0 +1,33 @@
+.process-section { background: var(--beige); }
+.process-spread { margin-top: clamp(18px,2.5vw,42px); display: grid; grid-template-columns: minmax(0,1.83fr) minmax(210px,.85fr); gap: clamp(34px,6vw,110px); align-items: center; }
+.construction-image { position: relative; isolation: isolate; background: var(--beige); }
+.construction-image > img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.process-result { min-width: 0; max-width: 45ch; }
+.stage-label,.process-delivery small { font-size: 12px; font-weight: 565; color: var(--blue-hover); }
+.process-result h3 { font-size: clamp(31px,3.05vw,55px); font-weight: 465; line-height: 1.1; letter-spacing: -.062em; margin: 8px 0 11px; }
+.process-result p { color: var(--muted); line-height: 1.5; font-size: clamp(15px,1.18vw,21px); }
+.process-delivery { border-left: 2px solid var(--blue); padding-left: 12px; margin-top: clamp(17px,2vw,33px); }
+.process-delivery small,.process-delivery strong { display: block; }
+.process-delivery small { color: var(--muted); }
+.process-delivery strong { margin-top: 3px; font-size: clamp(15px,1.37vw,22px); font-weight: 540; letter-spacing: -.04em; }
+[data-motion=on] .process-result > div { animation: rise .29s var(--ease-out); }
+.construction-stages { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: clamp(26px,3vw,52px); }
+.construction-stage { display: flex; align-items: center; text-align: left; gap: 12px; min-height: 54px; border-top: 1px solid #aeaea5; padding: 10px 14px 10px 0; }
+.construction-stage small { font-size: 12px; color: var(--muted); }
+.construction-stage span { font-size: clamp(15px,1.45vw,23px); font-weight: 540; letter-spacing: -.04em; }
+.construction-stage svg { margin-left: auto; opacity: 0; }
+.construction-stage[aria-pressed=true] { color: var(--blue-hover); box-shadow: inset 0 2px var(--blue); border-color: var(--blue); }
+.construction-stage[aria-pressed=true] small,.construction-stage:hover { color: var(--blue-hover); }
+.construction-stage[aria-pressed=true] svg { opacity: 1; }
+@media(max-width:760px) {
+  .process-spread { grid-template-columns: 1fr; gap: 18px; }
+  .process-result { max-width: none; }
+  .process-result > div { min-height: 170px; }
+  .process-delivery { margin-top: 13px; }
+  .construction-image { max-width: 580px; width: 100%; margin: auto; }
+  .construction-stages { margin-top: 15px; }
+}
+@media(max-width:540px) {
+  .construction-stages { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 12px; }
+  .construction-stage { min-height: 45px; padding: 5px 4px 5px 0; gap: 7px; }
+}

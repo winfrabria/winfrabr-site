@@ -1,0 +1,282 @@
+
+.nt-hero-oficina {
+  padding-top: 50px;
+  background: #f6f3ec;
+  overflow: hidden;
+}
+.nt-workshop-heading {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.nt-workshop-heading h1 {
+  font-size: clamp(56px, 7.3vw, 118px);
+  margin-top: 22px;
+}
+.nt-hero-oficina .nt-palco {
+  height: 420px;
+  margin-top: -100px;
+  margin-left: 15%;
+  margin-right: -10%;
+}
+.nt-workshop-bottom {
+  border-top: 1px solid #c7c6bf;
+  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr auto;
+  gap: 35px;
+  align-items: center;
+}
+.nt-workshop-caption {
+  font-size: 19px;
+  line-height: 1.4;
+  letter-spacing: -0.03em;
+}
+.nt-workshop-bottom .nt-intro {
+  font-size: 14px;
+  max-width: 325px;
+}
+.nt-palco-oficina .nt-object-site {
+  width: 600px;
+  left: 210px;
+  top: 180px;
+  --rest: rotateX(36deg) rotateY(-13deg) rotateZ(-23deg) translateZ(60px);
+}
+.nt-palco-oficina .nt-camera { top: calc(50% - 80px); }
+.nt-palco-oficina .nt-object-software {
+  left: 210px;
+  top: 170px;
+  width: 600px;
+  --rest: rotateX(36deg) rotateY(-13deg) rotateZ(-23deg) translateZ(-120px);
+}
+.nt-palco-oficina .nt-object-app {
+  left: 815px;
+  top: 125px;
+  --rest: rotateX(16deg) rotateY(-15deg) rotateZ(7deg);
+}
+.nt-clientes-oficina {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  align-items: center;
+  gap: 50px;
+  min-height: 390px;
+}
+.nt-clientes-oficina h2 {
+  max-width: 260px;
+  font-size: 44px;
+}
+.nt-client-collection {
+  min-width: 0;
+}
+.nt-client-fan {
+  position: relative;
+  min-height: 220px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 900px;
+}
+.nt-client-fan > button {
+  position: absolute;
+  left: calc(50% - 100px);
+  top: 20px;
+  display: flex;
+  width: 200px;
+  height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 25px;
+  background: #f6f3ec;
+  border: 1px solid #c9c8bd;
+  transform: translateX(calc((var(--i) - 1.5) * 70px))
+    rotate(calc((var(--i) - 1.5) * 8deg));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.6s;
+  box-shadow: 0 8px 10px #10172d0b;
+  font-size: 9px;
+}
+.nt-client-fan > button.nt-selected {
+  transform: translateX(calc((var(--i) - 1.5) * 70px)) translateY(-20px)
+    translateZ(55px) rotate(0);
+  z-index: 4;
+  background: white;
+  box-shadow: 0 20px 50px #10172d13;
+}
+.nt-client-collection > p {
+  text-align: center;
+  font-size: 11px;
+  color: #315df4;
+  margin-top: 12px;
+}
+.nt-client-collection > p > span {
+  color: #282c30;
+  margin-left: 15px;
+}
+.nt-servicos-pedidos {
+  background: #f6f3ec;
+}
+.nt-servicos-pedidos .nt-service-workspace {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  gap: 50px;
+}
+.nt-servicos-pedidos .nt-service-options {
+  display: block;
+  border: 0;
+  margin-top: 5px;
+}
+.nt-servicos-pedidos .nt-service-options > button {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid #c1c4ba;
+  padding: 25px 0;
+  min-height: 95px;
+  gap: 18px;
+}
+.nt-servicos-pedidos .nt-service-options > button:last-child {
+  border-bottom: 1px solid #c1c4ba;
+}
+.nt-servicos-pedidos .nt-service-options > [aria-selected="true"] {
+  background: transparent;
+}
+.nt-servicos-pedidos .nt-service-options strong {
+  font-size: 23px;
+  max-width: 200px;
+}
+.nt-servicos-pedidos .nt-service-display {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 25px;
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.nt-servicos-pedidos .nt-service-display[hidden] {
+  display: none;
+}
+.nt-servicos-pedidos .nt-service-description {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 25px;
+}
+.nt-servicos-pedidos .nt-service-number {
+  display: none;
+}
+.nt-servicos-pedidos .nt-service-description h3 {
+  font-size: 29px;
+  margin: 0;
+}
+.nt-servicos-pedidos .nt-service-description p {
+  font-size: 12px;
+}
+.nt-servicos-pedidos .nt-service-link {
+  grid-column: 1/-1;
+  margin-top: 0;
+  justify-self: start;
+  font-size: 12px;
+}
+.nt-servicos-pedidos .nt-demo {
+  min-height: 350px;
+  padding: 30px;
+}
+.nt-servicos-pedidos .nt-demo-label {
+  bottom: 8px;
+  font-size: 9px;
+}
+@media (max-width: 1100px) {
+  .nt-workshop-bottom {
+    grid-template-columns: 1fr auto;
+  }
+  .nt-workshop-caption {
+    display: none;
+  }
+  .nt-servicos-pedidos .nt-service-workspace {
+    gap: 30px;
+  }
+}
+@media (max-width: 760px) {
+  .nt-workshop-heading h1 {
+    font-size: clamp(47px, 10vw, 70px);
+  }
+  .nt-hero-oficina .nt-palco {
+    margin: 0 -35px;
+    height: 250px;
+  }
+  .nt-palco-oficina .nt-camera { top: 50%; }
+  .nt-workshop-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding-top: 24px;
+  }
+  .nt-workshop-bottom .nt-intro {
+    max-width: 440px;
+    font-size: 14px;
+  }
+  .nt-client-fan {
+    margin-top: 30px;
+    min-height: 210px;
+  }
+  .nt-client-fan > button {
+    width: 145px;
+    height: 160px;
+    left: calc(50% - 72.5px);
+    transform: translateX(calc((var(--i) - 1.5) * 45px))
+      rotate(calc((var(--i) - 1.5) * 7deg));
+    padding: 20px 13px;
+    font-size: 8px;
+  }
+  .nt-client-fan > button.nt-selected {
+    transform: translateX(calc((var(--i) - 1.5) * 45px)) translateY(-12px)
+      translateZ(30px) rotate(0);
+  }
+  .nt-servicos-pedidos .nt-service-workspace {
+    display: block;
+  }
+  .nt-servicos-pedidos .nt-service-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 25px;
+  }
+  .nt-servicos-pedidos .nt-service-options > button {
+    min-height: 85px;
+    padding: 14px 10px 14px 0;
+    gap: 8px;
+    border-bottom: 1px solid #c1c4ba;
+  }
+  .nt-servicos-pedidos .nt-service-options > button:nth-child(n + 3) {
+    border-top: 0;
+  }
+  .nt-servicos-pedidos .nt-service-options strong {
+    font-size: 15px;
+  }
+  .nt-servicos-pedidos .nt-service-display {
+    display: flex;
+  }
+  .nt-servicos-pedidos .nt-service-description {
+    display: block;
+  }
+  .nt-servicos-pedidos .nt-service-description h3 {
+    font-size: 30px;
+    margin-bottom: 16px;
+  }
+  .nt-servicos-pedidos .nt-service-description p {
+    font-size: 13px;
+  }
+  .nt-servicos-pedidos .nt-service-link {
+    margin-top: 19px;
+  }
+  .nt-servicos-pedidos .nt-demo {
+    padding: 24px 15px 30px;
+    min-height: 320px;
+  }
+}
+@media (max-width: 370px) {
+  .nt-client-fan > button {
+    width: 130px;
+    left: calc(50% - 65px);
+  }
+}

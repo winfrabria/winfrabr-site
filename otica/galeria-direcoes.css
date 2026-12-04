@@ -1,0 +1,214 @@
+.galeria-direcoes {
+  background: #f6f3ec;
+  min-height: 100vh;
+  padding-bottom: 45px;
+}
+.topo-direcoes,
+.topo-direcoes > a,
+.titulo-opcao,
+.atalhos-estudo,
+.animar-direcoes {
+  display: flex;
+  align-items: center;
+}
+.topo-direcoes {
+  height: 65px;
+  justify-content: space-between;
+  border-bottom: 1px solid #c9c7bd;
+}
+.topo-direcoes > a {
+  gap: 7px;
+  font-size: 0.86rem;
+  min-height: 43px;
+}
+.intro-direcoes {
+  padding-block: clamp(22px, 3vw, 45px) 21px;
+}
+.intro-direcoes h1 {
+  font: 480 clamp(38px, 4.6vw, 76px) / 1 var(--body);
+  letter-spacing: -0.063em;
+}
+.intro-direcoes h1 em {
+  color: var(--deep);
+  font: italic 400 1.1em/0.98 var(--serif-editorial);
+}
+.intro-direcoes p {
+  margin: 9px 0;
+  line-height: 1.48;
+  color: #49515c;
+}
+.animar-direcoes {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid #b6bdca;
+  border-radius: 25px;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.grade-capas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 35px);
+}
+.estudo-completo {
+  min-width: 0;
+}
+.opcao-capa {
+  display: block;
+}
+.mini-cena {
+  aspect-ratio: 5/3;
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #cfd1d2;
+  background: #ecebe6;
+}
+.mini-cena img,
+.mini-cena video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mini-cena video {
+  visibility: hidden;
+}
+.mini-cena video[data-visivel='true'] {
+  visibility: visible;
+}
+.titulo-opcao {
+  gap: 9px;
+  margin-top: 9px;
+}
+.titulo-opcao small {
+  color: var(--deep);
+  font: 550 0.74rem var(--body);
+}
+.titulo-opcao h2 {
+  font: 600 clamp(17px, 1.45vw, 25px) / 1.15 var(--body);
+  letter-spacing: -0.04em;
+}
+.titulo-opcao svg {
+  margin-left: auto;
+}
+.opcao-capa:hover h2,
+.atalhos-estudo a:hover {
+  color: var(--deep);
+}
+.atalhos-estudo {
+  gap: 7px;
+  flex-wrap: wrap;
+  color: #4c5562;
+  font-size: 0.78rem;
+}
+.atalhos-estudo a {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.atalhos-estudo i {
+  font-style: normal;
+}
+@media (max-width: 900px) {
+  .grade-capas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 570px) {
+  .grade-capas {
+    grid-template-columns: 1fr;
+  }
+  .intro-direcoes h1 {
+    font-size: 38px;
+  }
+}
+
+.controle-comparacao {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 17px;
+  min-height: 45px;
+}
+.controle-comparacao [role='tablist'] {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 3px;
+  border: 1px solid #bbc0c9;
+  border-radius: 26px;
+}
+.controle-comparacao [role='tab'] {
+  min-height: 38px;
+  padding: 5px clamp(11px, 1.5vw, 24px);
+  border-radius: 22px;
+  font-size: 0.88rem;
+  font-weight: 620;
+}
+.controle-comparacao [role='tab'][aria-selected='true'] {
+  background: #1e315f;
+  color: #fff;
+}
+.mini-secao {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 2.64;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid #c7cacf;
+  background: white;
+}
+.mini-secao img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.mini-servicos-camadas {
+  background: #edf1fb;
+}
+.mini-servicos-agenda {
+  background: #23366a;
+}
+.mini-servicos-assinatura {
+  background: #f0ece2;
+}
+.mini-servicos-fluxo {
+  background: #141c2b;
+}
+.mini-servicos-loja {
+  background: #dce4ea;
+}
+.mini-servicos-busca {
+  background: #f6f3ec;
+}
+@media (max-width: 570px) {
+  .controle-comparacao {
+    gap: 4px 7px;
+  }
+  .controle-comparacao [role='tab'] {
+    min-height: 39px;
+  }
+  .controle-comparacao .animar-direcoes {
+    min-height: 34px;
+    padding: 4px 9px;
+  }
+}
+
+.mini-clientes-loja {
+  background: #e3eaf1;
+}
+.mini-clientes-busca {
+  background: #edf0f6;
+}

@@ -1,0 +1,383 @@
+.sec.novas-marcas {
+  padding-block: clamp(29px, 3.1vw, 54px);
+  background: #fff;
+}
+.marcas-topo {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: clamp(14px, 1.65vw, 26px);
+}
+.marcas-topo h2 {
+  font: 535 clamp(27px, 3vw, 50px) / 1.05 var(--body);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.parede-clientes,
+.indice-clientes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.parede-clientes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.45vw, 24px);
+}
+.parede-clientes li {
+  min-width: 0;
+}
+.quadro-cliente {
+  height: clamp(77px, 7vw, 116px);
+  display: grid;
+  place-items: center;
+  background: #f5f4f0;
+  border: 1px solid #dbdcd6;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.quadro-cliente[data-quadro='hwn'] {
+  background: #232122;
+  border-color: #232122;
+}
+.quadro-cliente[data-quadro='mra'] {
+  background: #eff2eb;
+}
+
+.quadro-cliente {
+  position: relative;
+}
+.marca-cliente {
+  position: absolute;
+  inset: 11% 12%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.marca-cliente img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 190px;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+}
+.marca-cliente[data-logo='onze'] img,
+.marca-cliente[data-logo='lies'] img {
+  mix-blend-mode: multiply;
+}
+.marca-cliente[data-logo='mra'] {
+  inset: 8% 12%;
+}
+.marca-cliente[data-logo='hwn'] img {
+  transform: scale(1.55);
+}
+.legenda-cliente {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+  padding-top: 6px;
+  line-height: 1.2;
+}
+.legenda-cliente strong {
+  font-size: clamp(0.77rem, 0.99vw, 0.98rem);
+  font-weight: 650;
+}
+.legenda-cliente span,
+.indice-clientes button span {
+  font-size: 0.77rem;
+  color: #525b63;
+}
+.mais-marcas,
+.folhear-marcas,
+.folhear-marcas button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+.mais-marcas {
+  color: var(--deep);
+  margin-top: 10px;
+  font-weight: 650;
+}
+.folhear-marcas button {
+  justify-content: center;
+  width: 40px;
+  border: 1px solid #cbd0da;
+  border-radius: 50%;
+}
+.folhear-marcas span {
+  font-size: 0.83rem;
+}
+.marcas-assinaturas .parede-clientes {
+  gap: 0;
+  border-block: 1px solid #c9ced9;
+}
+.marcas-assinaturas .parede-clientes li {
+  padding: 9px 10px;
+  border-inline-start: 1px solid #dde0e3;
+}
+.marcas-assinaturas .quadro-cliente {
+  border: 0;
+  border-radius: 0;
+}
+.marcas-assinaturas .legenda-cliente strong {
+  display: none;
+}
+.marcas-assinaturas .legenda-cliente {
+  justify-content: center;
+}
+.marcas-pares .parede-clientes,
+.marcas-trilho .parede-clientes,
+.marcas-busca .parede-clientes {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.marcas-pares .parede-clientes li,
+.marcas-busca .parede-clientes li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #d4d9dd;
+  padding-bottom: 8px;
+}
+.marcas-pares .quadro-cliente,
+.marcas-busca .quadro-cliente {
+  width: 44%;
+  height: 63px;
+  flex: none;
+}
+.marcas-pares .legenda-cliente,
+.marcas-busca .legenda-cliente {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+}
+.marcas-pares .legenda-cliente strong,
+.marcas-busca .legenda-cliente strong {
+  font-size: 1rem;
+}
+.foco-cliente {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: clamp(15px, 3vw, 45px);
+  align-items: stretch;
+}
+.foco-cliente .quadro-cliente {
+  height: auto;
+  min-height: 150px;
+}
+.indice-clientes button {
+  width: 100%;
+  min-height: 39px;
+  border-bottom: 1px solid #d7d9d8;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 10px;
+}
+.indice-clientes button[aria-pressed='true'] {
+  color: var(--deep);
+  background: #eef2fd;
+  border-left: 2px solid var(--blue);
+}
+.marcas-selos .quadro-cliente {
+  border-radius: 70px;
+}
+.marcas-selos .legenda-cliente {
+  display: grid;
+  justify-content: center;
+  text-align: center;
+}
+.marcas-trilho .quadro-cliente {
+  height: clamp(110px, 9vw, 148px);
+}
+.marcas-topo label {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+.marcas-topo input {
+  display: block;
+  width: 100%;
+  min-height: 40px;
+  padding: 4px 10px;
+  margin-top: 2px;
+  border: 1px solid #bdc7d2;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+[data-motion='on'] .novas-marcas[data-revealed='yes'] .marca-cliente {
+  animation: apresentar-marca 0.48s ease-out both;
+}
+@keyframes apresentar-marca {
+  from {
+    opacity: 0.65;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 700px) {
+  .parede-clientes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 11px;
+  }
+  .legenda-cliente {
+    display: grid;
+    gap: 2px;
+  }
+  .marcas-topo {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .marcas-topo h2 {
+    font-size: clamp(26px, 6.5vw, 39px);
+  }
+  .marcas-pares .parede-clientes,
+  .marcas-busca .parede-clientes {
+    grid-template-columns: 1fr;
+  }
+  .marcas-pares .quadro-cliente,
+  .marcas-busca .quadro-cliente {
+    width: 35%;
+    height: 48px;
+  }
+  .foco-cliente {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .foco-cliente .quadro-cliente {
+    min-height: 93px;
+  }
+  .marcas-trilho .quadro-cliente {
+    height: 87px;
+  }
+}
+
+/* Na loja a coleção de marcas acompanha a linguagem dos acabamentos do produto. */
+.sec.marcas-selos {
+  background: #e3eaf1;
+}
+.marcas-selos .parede-clientes {
+  gap: 12px;
+}
+.marcas-selos .parede-clientes li {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.marcas-selos .quadro-cliente {
+  width: clamp(85px, 8.3vw, 138px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 3px 0 #c7d0d9;
+}
+.marcas-selos .quadro-cliente:not([data-quadro='hwn']) {
+  background: #fafaf7;
+  border-color: #b8c2cd;
+}
+.marcas-selos .marca-cliente {
+  inset: 21% 9%;
+}
+.marcas-selos .marca-cliente[data-logo='mra'] {
+  inset: 15%;
+}
+.marcas-selos .legenda-cliente {
+  padding-top: 9px;
+}
+.marcas-selos .legenda-cliente span {
+  color: #46535f;
+}
+/* O diretório combina pesquisa e um índice legível quando chegam mais empresas. */
+.sec.marcas-busca {
+  background: #edf0f6;
+}
+.marcas-busca .parede-clientes {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid #aab6c5;
+}
+.marcas-busca .parede-clientes li {
+  padding: 5px 0;
+  display: grid;
+  grid-template-columns: minmax(85px, 0.55fr) minmax(0, 1.45fr);
+  gap: clamp(8px, 2vw, 30px);
+  align-items: center;
+  border-color: #c0c9d5;
+}
+.marcas-busca .quadro-cliente {
+  width: 100%;
+  height: 44px;
+  border-radius: 2px;
+}
+.marcas-busca .legenda-cliente {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.marcas-busca .marcas-topo label {
+  color: #465169;
+}
+.marcas-busca input {
+  background: #fff;
+  border-color: #99a9bc;
+}
+@media (min-width: 761px) {
+  .marcas-selos > .limite {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+    align-items: center;
+    gap: 16px 4vw;
+  }
+  .marcas-selos .marcas-topo {
+    max-width: 13ch;
+    margin: 0;
+  }
+  .marcas-selos h2 {
+    font: 400 clamp(34px, 4.2vw, 68px) / 0.99 var(--serif-editorial);
+    letter-spacing: -0.045em;
+  }
+  .marcas-selos .parede-clientes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .marcas-selos .mais-marcas,
+  .marcas-busca .mais-marcas {
+    grid-column: 2;
+  }
+  .marcas-busca > .limite {
+    display: grid;
+    grid-template-columns: minmax(0, 0.69fr) minmax(0, 1.31fr);
+    gap: 12px clamp(20px, 5vw, 85px);
+    align-items: center;
+  }
+  .marcas-busca .marcas-topo {
+    display: grid;
+    gap: 14px;
+    margin: 0;
+  }
+  .marcas-busca .marcas-topo label {
+    max-width: 250px;
+  }
+  .marcas-busca .parede-clientes {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 470px) {
+  .marcas-busca .legenda-cliente {
+    display: grid;
+    gap: 2px;
+  }
+  .marcas-selos .parede-clientes {
+    gap: 12px 8px;
+  }
+}

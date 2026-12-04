@@ -1,0 +1,19 @@
+node_modules/
+dist/
+dist-vercel/
+.vercel/
+.vite/
+*.log
+.env
+.env.*
+!.env.example
+
+# Evidências locais, arquivos originais e material de exploração.
+.openai/
+**/qa/
+/docs/assets/
+/docs/reference/
+*.zip
+*.bak
+Thumbs.db
+.DS_Store

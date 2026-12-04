@@ -1,0 +1,83 @@
+.se-proposta {
+  --se-blue: #315df4;
+  --se-ink: #101216;
+  --se-muted: #666b73;
+  --se-line: #d7d8d2;
+}
+.se-proposta button:focus-visible,
+.se-proposta a:focus-visible,
+.se-proposta select:focus-visible,
+.se-proposta textarea:focus-visible {
+  outline: 2px solid #315df4;
+  outline-offset: 5px;
+}
+.se-review {
+  min-height: 40px;
+  padding: 8px 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: #f6f3ec;
+  color: #666b73;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.se-review > a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.se-review > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.se-review > div > span {
+  margin-right: 8px;
+}
+.se-review button {
+  padding: 4px 10px;
+  min-height: 34px;
+  border: 1px solid #d9d9d4;
+  border-radius: 4px;
+}
+.se-review button[aria-pressed="true"] {
+  background: #fff;
+  border-color: #315df4;
+  color: #315df4;
+}
+
+.se-loading-section {
+  min-height: 760px;
+  scroll-margin-top: 85px;
+}
+.se-loading-solucoes {
+  background: #f6f3ec;
+}
+@media (max-width: 800px) {
+  .se-review {
+    padding: 8px 5%;
+    font-size: 12px;
+  }
+  .se-review > span {
+    display: none;
+  }
+  .se-review > div {
+    gap: 4px;
+  }
+  .se-review button {
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 500px) {
+  .se-review {
+    gap: 9px;
+    font-size: 11px;
+  }
+  .se-review > div > span {
+    display: none;
+  }
+}
+.se-proposta .nt-client-river:focus-within .nt-client-river-track {
+  animation-play-state: paused !important;
+}

@@ -1,0 +1,127 @@
+
+.nv-revelar {
+  background: #f6f3ec;
+  grid-template-columns: 1fr 1.1fr;
+}
+.nv-revelar h1 {
+  font-size: clamp(48px, 4.6vw, 76px);
+}
+.nv-reveal-object {
+  position: absolute;
+  top: 90px;
+  left: 55px;
+  width: 610px;
+  height: 355px;
+  transform: rotateY(-16deg) rotateX(9deg) rotateZ(6deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 4px #c7c9ca,
+    0 9px #e4e5e5,
+    0 14px #aaaeb1,
+    0 36px 60px #18224c28;
+  background: #fff;
+  border-radius: 12px;
+}
+.nv-reveal-base,.nv-reveal-finish {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: white;
+}
+.nv-reveal-finish .nv-mini {
+  transform: scale(1.017);
+  transform-origin: top left;
+}
+.nv-reveal-rule {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-right: 2px solid #315df4;
+  transform: translateZ(3px);
+}
+.nv-reveal-rule i {
+  position: absolute;
+  top: 45%;
+  left: -16px;
+  background: #315df4;
+  color: white;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 21px;
+}
+.nv-wire {
+  height: 355px;
+  padding: 22px;
+  color: #315df4;
+  background:
+    linear-gradient(#315df409 1px, transparent 1px),
+    linear-gradient(90deg, #315df409 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.nv-wire > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  border-bottom: 1px solid #315df444;
+  padding-bottom: 15px;
+}
+.nv-wire section {
+  padding: 30px 10px;
+  border: 1px dashed #315df4;
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.nv-wire strong {
+  font-size: 32px;
+  font-weight: 450;
+  line-height: 1.1;
+}
+.nv-wire section > span,.nv-wire i {
+  font-size: 10px;
+  font-style: normal;
+}
+.nv-wire i {
+  border: 1px solid;
+  padding: 5px 12px;
+}
+.nv-reveal-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 11px;
+  max-width: 400px;
+  margin: auto;
+}
+.nv-reveal-control input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #315df4;
+  height: 44px;
+  cursor: ew-resize;
+}
+.nv-services-revelar .nv-tabs button {
+  border-right: 1px solid #e3e4dc;
+  padding-left: 0;
+  margin-right: 20px;
+}
+.nv-services-revelar .nv-tabs button:last-child {
+  border-right: 0;
+}
+[data-motion="on"] .nv-scene[data-visible="yes"] .nv-reveal-object {
+  animation: nv-breathe 6s ease-in-out infinite;
+}
+@media (max-width: 760px) {
+  .nv-reveal-control {
+    font-size: 10px;
+    gap: 12px;
+    margin-top: -12px;
+  }
+}

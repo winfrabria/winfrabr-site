@@ -1,0 +1,118 @@
+.palco-votacao {
+  background: linear-gradient(130deg, #e1e7f0, #d5dfff 75%, #bfcdf0);
+}
+.p-voto-lousa {
+  top: 13%;
+  left: 8%;
+  width: 65%;
+  height: 67%;
+  background: #223fba;
+  color: #fff;
+  border: 1px solid #536ac2;
+  transform: rotateY(16deg) rotateZ(-5deg);
+}
+.p-voto-lousa .p-barra {
+  background: #223da1;
+  color: #fff;
+  border-color: #7385d1;
+}
+.p-enquete {
+  padding: 2.8cqw 3.1cqw;
+}
+.p-enquete small {
+  font-size: 1.05cqw;
+  letter-spacing: 0.14em;
+}
+.p-enquete strong {
+  display: block;
+  font: 510 4.7cqw/1 var(--body);
+  letter-spacing: -0.06em;
+  margin: 2.1cqw 0;
+}
+.p-enquete strong em {
+  font: italic 400 1.36em/0.85 var(--serif-editorial);
+}
+.p-enquete > span {
+  display: inline-block;
+  font-size: 1.8cqw;
+  border: 1px solid #98a8ee;
+  border-radius: 2cqw;
+  padding: 0.45cqw 1cqw;
+}
+.p-grafico {
+  position: absolute;
+  right: 8%;
+  bottom: 17%;
+  width: 46%;
+  height: 43%;
+  display: flex;
+  gap: 2.3cqw;
+  align-items: flex-end;
+  justify-content: center;
+  transform: translateZ(5cqw) rotateY(-13deg) rotateZ(2deg);
+}
+.p-coluna {
+  width: 9cqw;
+  text-align: center;
+  position: relative;
+}
+.p-coluna small {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 680 1.75cqw/1.4 var(--body);
+  color: #202c4a;
+  background: #eef1f9;
+  padding: 0.3cqw 0.65cqw;
+  border-radius: 0.3cqw;
+}
+.p-barra-voto {
+  position: relative;
+  background: var(--frente);
+  box-shadow: 1.3cqw 1.5cqw 1.7cqw #1f37663d;
+  display: grid;
+  place-items: start center;
+  padding-top: 1cqw;
+}
+.p-coluna {
+  --frente: #dfe8ff;
+  --topo: #f7faff;
+  --lado: #a3b4dc;
+  --n: #182b5c;
+}
+.coluna-1 {
+  --frente: #4869ee;
+  --topo: #94a8ff;
+  --lado: #284bbc;
+  --n: #fff;
+}
+.coluna-2 {
+  --frente: #263857;
+  --topo: #526782;
+  --lado: #1b2946;
+  --n: #fff;
+}
+.p-barra-voto::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 100%;
+  height: 1.7cqw;
+  background: var(--topo);
+  transform: skewX(-48deg);
+  transform-origin: bottom left;
+}
+.p-barra-voto i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 1.9cqw;
+  background: var(--lado);
+  transform: skewY(-42deg);
+  transform-origin: top left;
+}
+.p-barra-voto b {
+  color: var(--n);
+  font: 600 2.9cqw/1 var(--body);
+}

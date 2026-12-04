@@ -1,0 +1,739 @@
+.nv-content {
+  --nv-blue: #315df4;
+  --nv-paper: #f6f3ec;
+  --nv-gutter: clamp(24px, 5.2vw, 96px);
+  color: #111314;
+  font-family: Manrope, Arial, sans-serif;
+  background: #fff;
+  overflow: clip;
+}
+.nv-content h1,.nv-content h2,.nv-content h3 {
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 450;
+  letter-spacing: -0.06em;
+  line-height: 1.03;
+  text-wrap: balance;
+}
+.nv-content em {
+  font:
+    400 1.05em/0.95 "Instrument Serif",
+    Georgia,
+    serif;
+  color: var(--nv-blue);
+}
+.nv-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  font-weight: 600;
+  display: block;
+}
+.nv-review {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 11px 3vw;
+  background: #f6f3ec;
+  font:
+    10px/1.5 Manrope,
+    Arial,
+    sans-serif;
+}
+.nv-review > a {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.nv-review nav {
+  display: flex;
+  gap: 24px;
+  overflow: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  min-width: 0;
+}
+.nv-review nav [aria-current] {
+  color: #315df4;
+}
+.nv-proposta .cabecalho {
+  background: #fff;
+  border-bottom: 1px solid #ecece8;
+}
+.nv-proposta .marca {
+  width: 140px;
+}
+.nv-proposta .nav-larga a {
+  font-weight: 500;
+}
+.nv-content button:focus-visible,.nv-content a:focus-visible,.nv-content input:focus-visible,.nv-review a:focus-visible {
+  outline: 3px solid #315df4;
+  outline-offset: 5px;
+}
+.nv-hero {
+  padding: 65px var(--nv-gutter) 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  align-items: center;
+  min-height: 700px;
+  position: relative;
+}
+.nv-hero-copy {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+.nv-hero-copy a,.nv-hero-copy button {
+  pointer-events: auto;
+}
+.nv-hero h1 {
+  font-size: clamp(48px, 5.4vw, 86px);
+  margin: 26px 0;
+}
+.nv-hero-copy > p {
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 375px;
+  color: #656762;
+}
+.nv-actions {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 29px;
+}
+.nv-actions button {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  justify-content: space-between;
+  background: #101214;
+  color: #fff;
+  padding: 17px 21px;
+  min-height: 52px;
+  font-size: 12px;
+}
+.nv-actions > a {
+  font-size: 12px;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  min-height: 44px;
+}
+.nv-hero-art {
+  min-width: 0;
+  position: relative;
+}
+.nv-hero-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  align-items: center;
+  grid-column: 1/-1;
+  border-top: 1px solid #d9d9d1;
+  padding: 21px 0;
+  margin-top: 25px;
+  font-size: 11px;
+}
+.nv-hero-bottom a {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  min-height: 44px;
+}
+.nv-scene {
+  height: 490px;
+  position: relative;
+  perspective: 1500px;
+  --scale: 0.8;
+  isolation: isolate;
+}
+.nv-stage {
+  position: absolute;
+  width: 720px;
+  height: 540px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(var(--scale));
+  transform-style: preserve-3d;
+}
+.nv-mini {
+  width: 600px;
+  min-width: 600px;
+  pointer-events: none;
+  overflow: hidden;
+  text-align: left;
+  color: #15171a;
+  font-family: Manrope, Arial, sans-serif;
+}
+.nv-mini > .nt-tela {
+  width: 600px;
+}
+.nv-mini-apps {
+  width: 255px;
+  min-width: 255px;
+}
+.nv-mini-apps > .nt-phone {
+  width: 255px;
+}
+.nv-mini .nt-site-copy h4 {
+  font-size: 42px;
+}
+.nv-mini .nt-project h4 {
+  font-size: 27px;
+}
+.nv-scene-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  position: relative;
+  z-index: 5;
+  flex-wrap: wrap;
+}
+.nv-scene-controls button {
+  padding: 10px 13px;
+  font-size: 10px;
+  border: 1px solid #d5d5d0;
+  border-radius: 30px;
+  min-height: 38px;
+}
+.nv-scene-controls button[aria-pressed="true"] {
+  background: #111;
+  color: white;
+  border-color: #111;
+}
+.nv-scene-caption {
+  text-align: center;
+  font-size: 11px;
+  color: inherit;
+  opacity: 0.7;
+}
+.nv-layer-note {
+  position: absolute;
+  top: -35px;
+  left: 0;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #6c716a;
+}
+.nv-services {
+  padding: 75px var(--nv-gutter) 45px;
+  scroll-margin-top: 74px;
+  background: #fff;
+}
+.nv-services-heading {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: end;
+  gap: 18px 60px;
+  margin-bottom: 40px;
+}
+.nv-services-heading > .nv-eyebrow {
+  grid-column: 1/-1;
+}
+.nv-services h2 {
+  font-size: clamp(39px, 4.4vw, 70px);
+}
+.nv-services-heading > p {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 290px;
+  color: #777a72;
+  justify-self: end;
+}
+.nv-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid #d6d7cf;
+  margin-bottom: 30px;
+}
+.nv-tabs > button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  flex: 1;
+  text-align: left;
+  min-width: 0;
+  min-height: 62px;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+  color: #656a62;
+}
+.nv-tabs > button > svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.nv-tabs > button > svg:last-child {
+  display: none;
+}
+.nv-tabs > button[aria-selected="true"] {
+  color: #315df4;
+  border-color: #315df4;
+}
+.nv-tab-number {
+  font-size: 10px;
+  color: #9b9e95;
+}
+.nv-detail {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 40px;
+  align-items: center;
+}
+.nv-detail-copy h3 {
+  font-size: clamp(30px, 3vw, 46px);
+  margin: 18px 0;
+}
+.nv-detail-copy > p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #777a72;
+  max-width: 335px;
+}
+.nv-detail-copy > .nv-eyebrow {
+  color: #315df4;
+}
+.nv-text-cta {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+  border-bottom: 1px solid #315df4;
+  color: #315df4;
+  padding: 14px 0;
+  margin-top: 17px;
+  min-height: 44px;
+  font-size: 12px;
+}
+.nv-text-cta svg {
+  width: 19px;
+}
+.nv-example {
+  position: relative;
+  min-height: 350px;
+  max-height: none;
+  aspect-ratio: 1.7;
+  background: #f3f1eb;
+  padding: 32px 28px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.nv-example > .nt-tela {
+  width: 100%;
+  max-width: 620px;
+  border: 1px solid #ddded6;
+  box-shadow: 0 14px 25px #1e28400b;
+}
+.nv-example-label {
+  position: absolute;
+  bottom: 10px;
+  font-size: 9px;
+  color: #7d827b;
+  left: 28px;
+}
+.nv-example .nt-phone {
+  transform: scale(0.65);
+  margin: -96px 0 -90px;
+}
+.nv-example .nt-phone-content {
+  padding: 21px 18px;
+}
+.nv-example .nt-phone-photo {
+  height: 120px;
+}
+.nv-example .nt-auto-head b {
+  font-size: 24px;
+}
+.nv-example .nt-flow {
+  gap: 8px;
+}
+.nv-example .nt-node {
+  padding: 13px 9px;
+}
+.nv-example .nt-node > span {
+  font-size: 10px;
+}
+.nv-example .nt-node p {
+  font-size: 10px;
+  line-height: 1.55;
+}
+.nv-example .nt-auto-bottom {
+  font-size: 9px;
+}
+.nv-footnote {
+  font-size: 10px;
+  color: #7b8178;
+  margin-top: 25px;
+}
+@keyframes nv-breathe {
+  50% {
+    translate: 0 -9px;
+  }
+}
+@keyframes nv-dot {
+  50% {
+    opacity: 0.3;
+    transform: translateY(-3px);
+  }
+}
+[data-motion="off"] .nv-content *,[data-motion="off"] .nv-stage *,[data-motion="off"] .nv-example * {
+  animation: none !important;
+  transition: none !important;
+}
+.nv-content [data-hidden="yes"] *,.nv-content [data-visible="no"] * {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nv-content:not([data-motion="on"]) * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 1100px) {
+  .nv-hero {
+    gap: 10px;
+    min-height: 650px;
+  }
+  .nv-scene {
+    height: 420px;
+  }
+  .nv-hero h1 {
+    font-size: 54px;
+  }
+  .nv-hero-copy > p {
+    font-size: 14px;
+  }
+  .nv-actions {
+    gap: 12px;
+  }
+  .nv-hero-bottom {
+    margin-top: 30px;
+  }
+  .nv-example {
+    padding: 22px 14px 35px;
+    min-height: 300px;
+  }
+  .nv-example .nt-delivery {
+    gap: 8px;
+  }
+  .nv-example .nt-site-copy h4 {
+    font-size: 27px;
+  }
+  .nv-example .nt-software aside {
+    display: none;
+  }
+  .nv-example .nt-software-wrap {
+    display: block;
+  }
+  .nv-example .nt-flow {
+    gap: 4px;
+  }
+  .nv-example .nt-node p {
+    font-size: 9px;
+  }
+  .nv-detail {
+    gap: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .nv-review {
+    padding: 9px 20px;
+  }
+  .nv-review > a {
+    display: none;
+  }
+  .nv-review nav {
+    gap: 22px;
+  }
+  .nv-proposta .marca {
+    width: 125px;
+  }
+  .nv-proposta .cabecalho-dentro {
+    padding-left: 20px;
+    padding-right: 20px;
+    gap: 10px;
+  }
+  .nv-proposta .cab-acoes {
+    gap: 7px;
+  }
+  .nv-proposta .cab-acoes .botao {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .nv-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 40px 23px 0;
+    gap: 0;
+  }
+  .nv-hero .nv-eyebrow {
+    font-size: 8px;
+  }
+  .nv-hero h1 {
+    font-size: clamp(45px, 9.4vw, 68px);
+    margin: 23px 0;
+  }
+  .nv-hero-copy > p {
+    font-size: 13px;
+    line-height: 1.65;
+    max-width: 420px;
+  }
+  .nv-actions {
+    gap: 15px;
+    margin-top: 24px;
+  }
+  .nv-actions button {
+    font-size: 11px;
+    padding: 14px 17px;
+    min-height: 48px;
+    gap: 18px;
+  }
+  .nv-actions > a {
+    font-size: 10px;
+    gap: 14px;
+  }
+  .nv-hero-art {
+    margin-top: 15px;
+  }
+  .nv-scene {
+    height: 310px;
+    margin-left: -23px;
+    margin-right: -23px;
+  }
+  .nv-stage {
+    top: 50%;
+  }
+  .nv-scene-controls {
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .nv-scene-controls button {
+    font-size: 9px;
+    padding: 8px 10px;
+    min-height: 35px;
+  }
+  .nv-hero-bottom {
+    font-size: 9px;
+    margin-top: 25px;
+    padding: 15px 0;
+    gap: 15px;
+  }
+  .nv-hero-bottom > span {
+    max-width: 120px;
+  }
+  .nv-hero-bottom a {
+    max-width: 140px;
+    gap: 15px;
+  }
+  .nv-services {
+    padding: 45px 22px 30px;
+  }
+  .nv-services-heading {
+    display: block;
+    margin-bottom: 25px;
+  }
+  .nv-services-heading > .nv-eyebrow {
+    font-size: 9px;
+  }
+  .nv-services h2 {
+    font-size: clamp(37px, 8.5vw, 55px);
+    margin: 20px 0;
+  }
+  .nv-services-heading > p {
+    font-size: 12px;
+    line-height: 1.65;
+    max-width: 300px;
+  }
+  .nv-tabs {
+    overflow: auto;
+    scrollbar-width: none;
+    gap: 16px;
+    scroll-snap-type: x proximity;
+  }
+  .nv-tabs > button {
+    min-width: 140px;
+    flex: none;
+    padding: 15px 0;
+    font-size: 12px;
+    min-height: 52px;
+    gap: 9px;
+    scroll-snap-align: start;
+  }
+  .nv-tabs .nv-tab-number {
+    font-size: 9px;
+  }
+  .nv-tabs > button > svg {
+    width: 17px;
+  }
+  .nv-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 25px;
+  }
+  .nv-detail-copy h3 {
+    font-size: 32px;
+    margin: 12px 0;
+  }
+  .nv-detail-copy > p {
+    font-size: 12px;
+    max-width: 420px;
+  }
+  .nv-text-cta {
+    font-size: 11px;
+    display: inline-flex;
+    margin-top: 9px;
+    min-height: 44px;
+  }
+  .nv-detail-copy > .nv-eyebrow {
+    font-size: 9px;
+  }
+  .nv-example {
+    aspect-ratio: auto;
+    min-height: 270px;
+    padding: 20px 12px 35px;
+  }
+  .nv-example .nt-project {
+    padding: 15px;
+  }
+  .nv-example .nt-project h4 {
+    font-size: 22px;
+  }
+  .nv-example .nt-project > p {
+    font-size: 9px;
+  }
+  .nv-example .nt-project-top {
+    font-size: 8px;
+  }
+  .nv-example .nt-delivery-art {
+    min-height: 130px;
+    padding: 12px;
+  }
+  .nv-example .nt-delivery-art b {
+    font-size: 27px;
+  }
+  .nv-example .nt-delivery-copy strong {
+    font-size: 12px;
+  }
+  .nv-example .nt-delivery-copy p {
+    font-size: 9px;
+  }
+  .nv-example .nt-delivery-copy button {
+    font-size: 9px;
+  }
+  .nv-example .nt-site-copy h4 {
+    font-size: 24px;
+  }
+  .nv-example .nt-site-nav {
+    padding: 12px;
+    gap: 10px;
+  }
+  .nv-example .nt-site-nav > span {
+    font-size: 7px;
+  }
+  .nv-example .nt-site-copy > button {
+    font-size: 9px;
+    min-height: 30px;
+  }
+  .nv-example .nt-auto {
+    padding-bottom: 0;
+  }
+  .nv-example .nt-auto-head {
+    padding: 18px;
+  }
+  .nv-example .nt-auto-head b {
+    font-size: 20px;
+  }
+  .nv-example .nt-auto-head > span {
+    font-size: 8px;
+  }
+  .nv-example .nt-flow {
+    padding: 0 10px;
+    gap: 3px;
+  }
+  .nv-example .nt-node {
+    padding: 10px 5px;
+  }
+  .nv-example .nt-node > span {
+    font-size: 7px;
+    gap: 3px;
+  }
+  .nv-example .nt-node p {
+    font-size: 7px;
+  }
+  .nv-example .nt-node svg {
+    width: 12px;
+  }
+  .nv-example .nt-auto-bottom {
+    padding: 15px 12px;
+    font-size: 7px;
+    gap: 10px;
+  }
+  .nv-example .nt-auto-bottom button {
+    font-size: 9px;
+    min-height: 34px;
+  }
+  .nv-example .nt-phone {
+    transform: scale(0.66);
+    margin-top: -90px;
+    margin-bottom: -90px;
+  }
+  .nv-example.nt-demo-apps {
+    min-height: 355px;
+  }
+  .nv-example-label {
+    left: 12px;
+    font-size: 8px;
+  }
+  .nv-footnote {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+}
+@media (max-width: 365px) {
+  .nv-proposta .marca {
+    width: 100px;
+  }
+  .nv-proposta .cabecalho-dentro {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .nv-proposta .cab-acoes {
+    gap: 5px;
+  }
+  .nv-proposta .cab-acoes .botao {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .nv-hero h1 {
+    font-size: 43px;
+  }
+  .nv-scene {
+    height: 270px;
+  }
+  .nv-actions > a {
+    font-size: 9px;
+  }
+  .nv-actions {
+    gap: 10px;
+  }
+  .nv-actions button {
+    font-size: 10px;
+    padding: 13px;
+    gap: 12px;
+  }
+  .nv-scene-controls button {
+    font-size: 8px;
+    padding: 8px;
+  }
+  .nv-services h2 {
+    font-size: 35px;
+  }
+}

@@ -1,0 +1,355 @@
+
+.nt-hero-atlas {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  column-gap: 4%;
+  padding-top: 65px;
+  background: #f6f3ec;
+  padding-bottom: 25px;
+}
+.nt-atlas-copy h1 {
+  font-size: clamp(48px, 5.7vw, 94px);
+  margin: 30px 0;
+}
+.nt-atlas-copy .nt-intro {
+  max-width: 340px;
+  font-size: 15px;
+  margin-bottom: 30px;
+}
+.nt-hero-atlas .nt-palco {
+  height: 600px;
+  margin-left: -30px;
+  align-self: center;
+}
+.nt-atlas-margin {
+  grid-column: 1/-1;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #c7c6bf;
+  font-size: 12px;
+  padding-top: 23px;
+  margin-top: 25px;
+  gap: 20px;
+}
+.nt-atlas-margin > a {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.nt-palco-atlas .nt-object-site {
+  width: 700px;
+  left: 250px;
+  top: 70px;
+  --rest: rotateY(-15deg) rotateZ(5deg);
+}
+.nt-palco-atlas .nt-object-software {
+  display: none;
+}
+.nt-palco-atlas .nt-object-app {
+  width: 240px;
+  left: 105px;
+  top: 175px;
+  --rest: rotateY(15deg) rotateZ(-10deg);
+}
+.nt-clientes-atlas {
+  display: grid;
+  grid-template-columns: 1fr 1.7fr;
+  gap: 65px;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.nt-clientes-atlas .nt-client-heading h2 {
+  font-size: 46px;
+  max-width: 240px;
+}
+.nt-client-index {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 40px;
+  min-width: 0;
+}
+.nt-client-index [role="tablist"] > button {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid #d8d8d2;
+  min-height: 65px;
+  width: 100%;
+  font-size: 16px;
+  text-align: left;
+  color: #747671;
+}
+.nt-client-index button > span {
+  font-size: 10px;
+}
+.nt-client-index button > svg {
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+}
+.nt-client-index button[aria-selected="true"] {
+  color: #315df4;
+}
+.nt-client-index-logo {
+  min-height: 220px;
+  background: #f6f3ec;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 25px;
+}
+.nt-client-index-logo > span {
+  font-size: 10px;
+  color: #6c6d68;
+}
+.nt-client-index-logo .nt-logo {
+  animation: nt-enter 0.4s ease both;
+}
+.nt-servicos-atlas {
+  background: #f6f3ec;
+}
+.nt-servicos-atlas .nt-service-panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 0;
+  gap: 50px 35px;
+}
+.nt-servicos-atlas .nt-service-panel {
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+.nt-servicos-atlas .nt-panel-heading {
+  border-top: 1px solid #bdbeb5;
+  min-height: 85px;
+  pointer-events: none;
+}
+.nt-servicos-atlas .nt-panel-heading h3 {
+  font-size: 27px;
+}
+.nt-servicos-atlas .nt-panel-heading svg {
+  display: none;
+}
+.nt-servicos-atlas .nt-panel-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0;
+}
+.nt-servicos-atlas .nt-panel-content > p {
+  max-width: 380px;
+  min-height: 70px;
+  margin-bottom: 16px;
+}
+.nt-servicos-atlas .nt-demo {
+  padding: 30px 25px;
+  min-height: 360px;
+  margin-top: auto;
+}
+.nt-servicos-atlas .nt-service-panel:nth-child(even) {
+  transform: translateY(60px);
+}
+.nt-servicos-atlas .nt-examples-note {
+  margin-top: 90px;
+}
+@media (max-width: 1100px) {
+  .nt-hero-atlas {
+    gap: 20px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .nt-hero-atlas .nt-palco {
+    height: 480px;
+    margin-left: -50px;
+    margin-right: -35px;
+  }
+  .nt-atlas-copy h1 {
+    font-size: 59px;
+  }
+  .nt-clientes-atlas {
+    gap: 35px;
+    grid-template-columns: 0.8fr 1.5fr;
+  }
+  .nt-client-index {
+    gap: 20px;
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .nt-client-index button {
+    font-size: 14px !important;
+  }
+}
+@media (max-width: 760px) {
+  .nt-hero-atlas {
+    display: flex;
+    flex-direction: column;
+    padding-top: 34px;
+    gap: 0;
+  }
+  .nt-atlas-copy h1 {
+    font-size: clamp(47px, 10.6vw, 75px);
+    margin: 22px 0;
+  }
+  .nt-atlas-copy .nt-intro {
+    max-width: 430px;
+    font-size: 14px;
+    margin-bottom: 23px;
+  }
+  .nt-hero-atlas .nt-palco {
+    height: clamp(245px, 49vw, 370px);
+    margin: 4px -35px 0;
+    width: calc(100% + 70px);
+    align-self: auto;
+  }
+  .nt-atlas-margin {
+    margin-top: 5px;
+    font-size: 9px;
+    line-height: 1.6;
+    padding-top: 17px;
+    align-items: center;
+  }
+  .nt-atlas-margin > span {
+    max-width: 130px;
+  }
+  .nt-atlas-margin > a {
+    gap: 8px;
+    font-size: 10px;
+  }
+  .nt-atlas-margin svg {
+    width: 17px;
+  }
+  .nt-client-index {
+    margin-top: 30px;
+    gap: 20px;
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .nt-client-index [role="tablist"] > button {
+    min-height: 62px;
+    gap: 11px;
+    font-size: 13px !important;
+  }
+  .nt-client-index button > svg {
+    width: 14px;
+  }
+  .nt-client-index-logo {
+    min-height: 210px;
+    padding: 16px;
+    gap: 25px;
+  }
+  .nt-client-index-logo > span {
+    font-size: 8px;
+  }
+  .nt-servicos-atlas .nt-service-panels {
+    display: block;
+  }
+  .nt-servicos-atlas .nt-service-panel {
+    margin-bottom: 35px;
+    transform: none !important;
+  }
+  .nt-servicos-atlas .nt-panel-heading {
+    min-height: 76px;
+    border: 0;
+  }
+  .nt-servicos-atlas .nt-panel-content > p {
+    min-height: 0;
+    max-width: 440px;
+  }
+  .nt-servicos-atlas .nt-demo {
+    min-height: 320px;
+    padding: 24px 15px;
+  }
+  .nt-servicos-atlas .nt-examples-note {
+    margin-top: 30px;
+  }
+}
+@media (max-width: 370px) {
+  .nt-client-index {
+    grid-template-columns: 1fr;
+  }
+  .nt-client-index-logo {
+    min-height: 140px;
+    gap: 15px;
+  }
+}
+.nt-hero-atlas {
+  grid-template-columns: 1.5fr 0.7fr;
+  column-gap: 7%;
+  align-items: start;
+  padding-top: 48px;
+}
+.nt-atlas-copy h1 {
+  font-size: clamp(44px, 5.3vw, 86px);
+  margin: 24px 0 0;
+}
+.nt-atlas-intro {
+  padding-top: 42px;
+}
+.nt-atlas-intro .nt-intro {
+  font-size: 14px;
+  max-width: 280px;
+  margin-bottom: 23px;
+}
+.nt-atlas-intro .nt-cta {
+  font-size: 12px;
+  padding: 15px 20px;
+}
+.nt-hero-atlas .nt-palco {
+  grid-column: 1/-1;
+  align-self: auto;
+  width: auto;
+  height: 390px;
+  margin: 10px 0 -10px;
+}
+.nt-palco-atlas .nt-object-app {
+  display: none;
+}
+.nt-palco-atlas .nt-object-site {
+  width: 600px;
+  left: 0;
+  top: 70px;
+  --rest: rotateX(5deg) rotateY(9deg) rotateZ(-3deg);
+}
+.nt-palco-atlas .nt-object-software {
+  display: block;
+  width: 550px;
+  left: 580px;
+  top: 135px;
+  --rest: rotateX(5deg) rotateY(-10deg) rotateZ(4deg);
+}
+@media (max-width: 760px) {
+  .nt-hero-atlas {
+    display: block;
+    padding-top: 34px;
+  }
+  .nt-atlas-copy h1 {
+    font-size: clamp(41px, 9.2vw, 64px);
+    margin: 22px 0;
+  }
+  .nt-atlas-intro {
+    padding: 0;
+  }
+  .nt-atlas-intro .nt-intro {
+    font-size: 14px;
+    max-width: 430px;
+    margin-bottom: 23px;
+  }
+  .nt-hero-atlas .nt-palco {
+    margin: 15px -25px 0;
+    height: 240px;
+  }
+  .nt-palco-atlas .nt-object-site {
+    width: 600px;
+    left: 0;
+    top: 70px;
+  }
+  .nt-palco-atlas .nt-object-software {
+    left: 490px;
+    top: 220px;
+    width: 560px;
+  }
+  .nt-hero-atlas .nt-atlas-margin {
+    margin-top: 0;
+  }
+}

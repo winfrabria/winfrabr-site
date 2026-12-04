@@ -1,0 +1,96 @@
+{
+  "measuredAt": "2026-11-21T00:11:37.702Z",
+  "mode": "production asset sizes, not field performance",
+  "results": [
+    {
+      "item": "JavaScript gzip",
+      "bytes": 75906,
+      "budget": 92160,
+      "passed": true
+    },
+    {
+      "item": "CSS gzip",
+      "bytes": 11453,
+      "budget": 12288,
+      "passed": true
+    },
+    {
+      "item": "Texturas da estação e das soluções 3D",
+      "bytes": 144268,
+      "budget": 163840,
+      "passed": true
+    },
+    {
+      "item": "Gesto humano, imagem inicial",
+      "bytes": 22694,
+      "budget": 32768,
+      "passed": true
+    },
+    {
+      "item": "Gesto humano, giro sob demanda",
+      "bytes": 286541,
+      "budget": 307200,
+      "passed": true
+    },
+    {
+      "item": "Ícones de interface",
+      "bytes": 10994,
+      "budget": 16384,
+      "passed": true
+    },
+    {
+      "item": "Briefing Fichas (4 assets)",
+      "bytes": 19926,
+      "budget": 24576,
+      "passed": true
+    },
+    {
+      "item": "Fonte variável local",
+      "bytes": 24532,
+      "budget": 40960,
+      "passed": true
+    },
+    {
+      "item": "Mão 800px",
+      "bytes": 69594,
+      "budget": 133120,
+      "passed": true
+    },
+    {
+      "item": "Mão 1200px",
+      "bytes": 132934,
+      "budget": 225280,
+      "passed": true
+    },
+    {
+      "item": "Ilustração do processo",
+      "bytes": 41448,
+      "budget": 81920,
+      "passed": true
+    },
+    {
+      "item": "Construir juntos",
+      "bytes": 36054,
+      "budget": 49152,
+      "passed": true
+    },
+    {
+      "item": "IDEIA do contato",
+      "bytes": 154222,
+      "budget": 163840,
+      "passed": true
+    },
+    {
+      "item": "Teclas do FAQ (3 assets)",
+      "bytes": 142938,
+      "budget": 153600,
+      "passed": true
+    },
+    {
+      "item": "Quatro logos de clientes",
+      "bytes": 50858,
+      "budget": 65536,
+      "passed": true
+    }
+  ]
+}

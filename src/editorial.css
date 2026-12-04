@@ -1,0 +1,76 @@
+:root { --gutter: clamp(22px,4.15vw,120px); --header-height: clamp(68px,5.7vw,88px); }
+.wrap { width: min(calc(100% - 2 * var(--gutter)), 2220px); }
+.site-header { border: 0; }
+.masthead { height: var(--header-height); border-bottom: 1px solid var(--ink); }
+.masthead .brand-mark { width: clamp(140px,11.5vw,197px); }
+.desktop-nav { margin-left: auto; gap: clamp(25px,3.7vw,68px); }
+.desktop-nav a, .nav-contact { font-size: clamp(14px,1.12vw,18px); font-weight: 550; letter-spacing: -.02em; }
+.header-actions { gap: 12px; }
+.motion-switch { width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted); border-radius: 50%; }
+.motion-switch:hover { background: var(--beige); color: var(--blue); }
+.nav-contact { color: var(--ink); border: 1px solid #bbbcb8; background: var(--paper); border-radius: 5px; }
+.nav-contact:is(:hover,:focus-visible,[aria-current]) { border-color: var(--blue); color: white; }
+.eyebrow { font-weight: 620; letter-spacing: .105em; font-size: 11px; }
+.eyebrow::before { width: 17px; height: 1.5px; }
+.section-title { font-weight: 455; font-size: clamp(39px,4.25vw,80px); letter-spacing: -.065em; line-height: 1.035; }
+.eyebrow + .section-title { margin-top: 15px; }
+.section-pad { padding-block: clamp(64px,7.4vw,138px); }
+.ink-link { color: var(--blue); display: inline-flex; align-items: center; gap: .5em; width: fit-content; min-height: 44px; padding-block: 7px; border-bottom: 1px solid currentColor; font-size: clamp(16px,1.35vw,24px); letter-spacing: -.045em; font-weight: 570; line-height: 1.2; }
+.ink-link svg { transition: transform var(--hover-time); }
+.ink-link:is(:hover,:focus-visible) svg { transform: translate(2px,-2px); }
+.ink-link:hover { color: var(--blue-hover); }
+.hero { position: relative; overflow: clip; }
+.hero-layout { position: relative; min-height: clamp(570px,calc(88svh - var(--header-height)),815px); display: grid; grid-template-columns: 1fr 24%; align-items: start; justify-content: space-between; }
+.hero-copy { padding-top: clamp(54px,6vw,118px); position: relative; z-index: 2; width: fit-content; pointer-events: none; }
+.hero h1 { font-size: clamp(60px,5.55vw,108px); line-height: 1.015; letter-spacing: -.057em; font-weight: 430; }
+.hero h1 em { font-style: normal; }
+.hero-aside { position: relative; z-index: 2; padding-top: clamp(100px,11vw,199px); max-width: 340px; }
+.hero-summary { font-size: clamp(19px,1.68vw,31px); line-height: 1.31; font-weight: 470; letter-spacing: -.026em; text-wrap: pretty; }
+.hero-cta { margin-top: clamp(18px,2.2vw,40px); }
+.hero-explore { position: absolute; left: 0; bottom: clamp(28px,4.2vw,68px); display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 15px; font-weight: 555; z-index: 2; }
+.hero-explore svg { color: var(--blue); transition: transform .25s; }
+.hero-explore:hover svg { transform: translateY(4px); }
+.hand-scene { position: absolute; width: min(48.5%,calc(64svh + 16px),815px); bottom: -4.2%; left: 49%; translate: -50% 0; z-index: 1; }
+.hand-depth { position: relative; transform: translate3d(var(--gesture-x,0px),var(--gesture-y,0px),0) rotate(calc(var(--travel,0) * -.32deg)); transform-origin: 48% 95%; }
+.hand-photo { width: 100%; height: auto; }
+[data-motion=on] .hand-scene { animation: hand-arrives 1.05s cubic-bezier(.19,.71,.18,1) both; }
+@keyframes hand-arrives { from { transform: translateY(7%) rotate(-2deg); opacity: .55; } }
+.hand-selection { position: absolute; left: 47.15%; top: 5.05%; width: 42.5%; padding: 3.2%; border: 1.5px solid var(--blue); background: #ffffffed; color: var(--ink); }
+.hand-interface { padding: 4.3%; border: 1px solid #cfcec9; border-radius: 7px; background: white; }
+.hand-interface > span { display: block; margin-bottom: 6%; font-size: clamp(13px,1.25vw,24px); line-height: 1.1; font-weight: 560; letter-spacing: -.04em; }
+.hand-interface button { width: 100%; min-height: 44px; padding: 4px; display: flex; align-items: center; justify-content: center; gap: .5em; background: var(--blue); color: white; border-radius: 4px; font-size: clamp(13px,1.07vw,19px); }
+.hand-interface button:hover { background: var(--blue-hover); }
+.hand-annotation { position: absolute; left: 76%; bottom: calc(100% + 22%); color: var(--blue-hover); font-size: clamp(11px,.87vw,15px); letter-spacing: -.025em; white-space: nowrap; padding-left: 11px; }
+.hand-annotation::before { position: absolute; content: ''; bottom: -5px; left: -24px; width: 30px; height: 17px; border-left: 1px dashed #555; border-top: 1px dashed #555; transform: skewX(-33deg); transform-origin: bottom; }
+.handle { position: absolute; width: 7px; height: 7px; background: white; border: 1.5px solid var(--blue); }
+.tl,.bl { left: -4px; } .tr,.br { right: -4px; } .tl,.tr { top: -4px; } .bl,.br { bottom: -4px; }
+@media(min-width:1900px) { .hero-layout { min-height: min(80svh,930px); } .hand-scene { width: min(50%,70svh); } }
+@media(min-width:680px) and (max-width:999px) {
+  .hero-layout { min-height: clamp(500px,68vw,640px); grid-template-columns: 1fr 23%; }
+  .hero h1 { font-size: clamp(43px,6.15vw,61px); }
+  .hero-aside { padding-top: 100px; }
+  .hero-summary { font-size: clamp(16px,2vw,20px); }
+  .hand-scene { width: 52%; left: 49%; }
+  .hand-annotation { left: 55%; }
+}
+@media(max-width:900px) { .header-actions { margin-left: auto; } }
+@media(max-width:679px) {
+  :root { --header-height: 62px; --gutter: clamp(18px,5.2vw,34px); }
+  .masthead .brand-mark { width: 124px; }
+  .masthead, .header-actions { gap: 5px; }
+  .nav-contact { min-height: 40px; padding: 8px 12px; }
+  .hero-layout { display: flex; flex-direction: column; min-height: auto; }
+  .hero-copy { padding-top: 34px; }
+  .hero h1 { font-size: clamp(43px,11.8vw,68px); line-height: 1.025; letter-spacing: -.047em; }
+  .hero-aside { padding: 19px 0 0; max-width: 34ch; }
+  .hero-summary { font-size: 17px; line-height: 1.4; }
+  .hero-cta { margin-top: 8px; font-size: 16px; }
+  .hand-scene { position: relative; align-self: center; left: auto; bottom: auto; width: min(92%,385px); height: auto; margin: 46px 0 -17%; translate: none; }
+  .hand-selection { padding: 2.5%; }
+  .hand-interface > span { font-size: 14px; }
+  .hand-interface button { font-size: 12px; }
+  .hand-annotation { left: 36%; font-size: 11px; }
+  .hero-explore { display: none; }
+  .section-pad { padding-block: 55px; }
+}
+@media(max-width:355px) { .masthead .brand-mark { width: 107px; } .hero h1 { font-size: clamp(36px,12.5vw,43px); } }

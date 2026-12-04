@@ -1,0 +1,52 @@
+.hero-exhibit {
+  min-width: 0; min-height: clamp(420px, 37vw, 575px); align-self: stretch;
+  display: grid; position: relative; isolation: isolate; align-items: stretch;
+}
+.scene-selector {
+  position: absolute; z-index: 4; left: 3%; top: 5%; display: flex; align-items: center;
+  gap: 2px; padding: 3px; border: 1px solid #c9c8c1; border-radius: 40px; background: #fffdf8;
+}
+.scene-selector button { min-height: 36px; padding: 4px 13px; border-radius: inherit; font-size: 12px; font-weight: 630; }
+.scene-selector button[aria-pressed=true] { background: var(--ink); color: white; }
+#hero-exhibit-view { display: grid; min-height: 0; }
+#hero-exhibit-view > .hero-studio { width: 100%; margin: 0; min-height: 100%; }
+.gesture-plate {
+  position: relative; overflow: clip; isolation: isolate; min-height: 100%;
+  background: radial-gradient(ellipse at 58% 96%,#d8d6cf69,transparent 56%);
+}
+.gesture-plate::before {
+  content: ''; position: absolute; inset: 8% -4% 1%; background: radial-gradient(#5c618b55 .8px,transparent 1px) center / 16px 16px;
+  mask-image: radial-gradient(ellipse at 55% 48%,#000 18%,transparent 70%);
+}
+.ribbon-film {
+  position: absolute; width: min(85%,550px); aspect-ratio: 1; left: 55%; top: 46%;
+  transform: translate(-50%,-50%); mix-blend-mode: multiply; pointer-events: none;
+}
+.ribbon-film :is(img,video) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ribbon-film video { opacity: 0; }
+.ribbon-film video[data-ready=true] { opacity: 1; }
+.gesture-hand {
+  position: absolute; width: min(68%,470px); left: 42%; bottom: -18%; transform-origin: 47% 93%;
+  transform: translate(calc(-50% + var(--look-x,0) * 7px),calc(var(--look-y,0) * 5px)) rotate(calc(var(--look-x,0) * 1.4deg));
+  transition: transform 240ms var(--ease-out);
+}
+.gesture-photo { width: 100%; height: auto; }
+.gesture-card {
+  position: absolute; top: 5%; left: 47.3%; width: 43%; padding: clamp(6px,.75vw,12px);
+  border: 1.5px solid var(--blue); background: #fff; box-shadow: 3px 4px 0 #abbaf4,5px 7px 12px #18296128;
+  transform: perspective(550px) rotateY(-7deg) rotateX(4deg); transform-origin: left center;
+}
+.gesture-card::before, .gesture-card::after { content: ''; position: absolute; width: 7px; height: 7px; border: 1px solid var(--blue); background: #fff; }
+.gesture-card::before { left: -4px; top: -4px; } .gesture-card::after { right: -4px; bottom: -4px; }
+.gesture-card > span { display: block; margin: 0 0 5px; font-size: clamp(12px,1.1vw,17px); font-weight: 600; }
+.gesture-card button { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; min-height: 44px; border-radius: 3px; background: var(--blue); padding: 5px 8px; color: white; font-size: clamp(12px,.95vw,15px); }
+.gesture-card button:hover { background: var(--blue-hover); }
+.site-experience[data-motion=on] .gesture-photo { animation: hand-lift 920ms cubic-bezier(.2,.72,.2,1) both; }
+@keyframes hand-lift { from { translate: -2% 10%; rotate: -4deg; } }
+@media (max-width:719px) {
+  .hero-exhibit { min-height: clamp(276px,65vw,385px); width: 100%; margin-top: 12px; }
+  .scene-selector { top: 1%; left: 0; }
+  .scene-selector button { min-height: 40px; }
+  .ribbon-film { width: min(82%,360px); top: 52%; left: 59%; }
+  .gesture-hand { width: min(73%,326px); left: 45%; bottom: -20%; }
+}

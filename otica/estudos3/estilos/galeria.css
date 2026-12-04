@@ -1,0 +1,205 @@
+
+.en-hero-galeria {
+  background: #fff;
+  text-align: center;
+  padding-top: 48px;
+}
+.en-hero-galeria h1 {
+  font-size: clamp(48px, 4.3vw, 60px);
+  margin: 22px auto;
+}
+.en-hero-galeria .en-copy > p {
+  max-width: 600px;
+  margin: auto;
+}
+.en-hero-galeria .en-actions {
+  justify-content: center;
+  margin-top: 22px;
+}
+.en-carousel-area {
+  position: relative;
+  max-width: 800px;
+  margin: auto;
+}
+.en-carousel-scene {
+  height: 390px;
+}
+.en-carousel-slide {
+  position: absolute;
+  width: 600px;
+  left: 150px;
+  top: 110px;
+  transition:
+    transform 0.7s,
+    opacity 0.7s;
+  box-shadow:
+    0 8px #d8dfde,
+    0 30px 45px #21303c20;
+  border-radius: 12px;
+  background: #fff;
+}
+.en-carousel-slide .ep-product {
+  height: 360px;
+  overflow: hidden;
+}
+.en-carousel-slide > span {
+  display: block;
+  padding: 12px 18px;
+  font-size: 10px;
+  color: #7c8679;
+  letter-spacing: 0.04em;
+  border-top: 1px solid #e6e9e0;
+}
+.en-slide-0 {
+  transform: translateX(-355px) translateZ(-200px) rotateY(37deg) scale(0.75);
+  opacity: 0.48;
+  z-index: 0;
+}
+.en-slide-1 {
+  transform: rotateY(-6deg) rotateX(4deg) translateZ(0);
+  z-index: 2;
+}
+.en-slide-2 {
+  transform: translateX(355px) translateZ(-200px) rotateY(-37deg) scale(0.75);
+  opacity: 0.48;
+  z-index: 0;
+}
+.en-carousel-controls {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 4;
+  margin: 5px 0 23px;
+}
+.en-carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  font-size: 20px;
+  border: 1px solid #c8d1c7;
+  border-radius: 50%;
+  color: #315df4;
+}
+.en-carousel-controls button:hover {
+  background: #315df4;
+  color: #fff;
+}
+.en-carousel-controls > span {
+  font-size: 11px;
+  min-width: 160px;
+}
+.en-services-galeria {
+  background: #f6f3ec;
+}
+.en-services-galeria .en-service-tabs {
+  border-bottom: 1px solid #cdd5c5;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+.en-services-galeria .en-service-tabs > button {
+  border: 0;
+  padding: 18px 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  min-height: 55px;
+}
+.en-services-galeria .en-service-tabs > button[aria-selected="true"] {
+  color: #315df4;
+  border-bottom-color: #315df4;
+}
+.en-services-galeria .en-service-tabs > button[aria-selected="true"] span,.en-services-galeria .en-service-tabs > button[aria-selected="true"] i {
+  color: #315df4;
+}
+.en-services-galeria .en-panel {
+  grid-template-columns: 1.2fr 0.8fr;
+  background: white;
+  padding: 35px;
+  gap: 40px;
+}
+.en-services-galeria .en-live {
+  grid-column: 1;
+  grid-row: 1;
+  background: #edeede;
+  padding: 20px;
+}
+.en-services-galeria .en-panel-text {
+  grid-column: 2;
+  grid-row: 1;
+}
+.en-content[data-motion="on"] .en-scene[data-visible="yes"] .en-slide-1 {
+  animation: en-float 7s ease-in-out infinite;
+}
+@media (max-width: 1100px) {
+  .en-services-galeria .en-panel {
+    gap: 25px;
+    padding: 25px;
+  }
+}
+@media (max-width: 760px) {
+  .en-hero-galeria { padding-top:38px; }
+  .en-hero-galeria {
+    text-align: left;
+  }
+  .en-hero-galeria h1 {
+    font-size: clamp(40px, 10vw, 64px);
+    margin: 22px 0;
+  }
+  .en-hero-galeria .en-copy > p {
+    margin: 0;
+  }
+  .en-hero-galeria .en-actions {
+    justify-content: flex-start;
+  }
+  .en-carousel-scene {
+    height: 290px;
+    margin-left: -22px;
+    width: calc(100% + 44px);
+    margin-top: 15px;
+  }
+  .en-carousel-slide {
+    width: 640px;
+    left: 130px;
+    top: 90px;
+  }
+  .en-carousel-controls {
+    gap: 14px;
+    margin: 0 0 15px;
+  }
+  .en-carousel-controls > span {
+    min-width: 150px;
+    font-size: 10px;
+  }
+  .en-carousel-controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .en-services-galeria .en-service-tabs {
+    gap: 0 18px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .en-services-galeria .en-service-tabs > button {
+    padding: 15px 0;
+    min-height: 55px;
+  }
+  .en-services-galeria .en-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 13px;
+    gap: 25px;
+  }
+  .en-services-galeria .en-live {
+    padding: 12px 5px;
+    order: 2;
+  }
+  .en-services-galeria .en-panel-text {
+    order: 1;
+  }
+}
+@media (max-width: 365px) {
+  .en-carousel-scene {
+    height: 235px;
+  }
+}

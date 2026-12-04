@@ -1,0 +1,287 @@
+
+.nt-hero-assinada {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 65px;
+  padding-bottom: 60px;
+  background: white;
+  gap: 25px;
+}
+.nt-clientes-assinada {
+  background: #f6f3ec;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  align-items: center;
+  gap: 60px;
+}
+.nt-clientes-assinada h2 {
+  font:
+    italic 58px/0.95 "Instrument Serif",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+  max-width: 300px;
+  margin-top: 22px;
+}
+.nt-clientes-assinada .nt-client-logos {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 55px;
+}
+.nt-clientes-assinada .nt-client-cell {
+  border-bottom: 1px solid #d5d3c9;
+  padding: 25px 0;
+  min-height: 125px;
+}
+.nt-clientes-assinada .nt-client-cell:nth-child(2n) {
+  transform: translateY(25px);
+}
+.nt-servicos-indice {
+  padding-top: 80px;
+}
+.nt-servicos-indice .nt-services-heading h2 {
+  font:
+    italic clamp(44px, 5.5vw, 80px) / 1 "Instrument Serif",
+    Georgia,
+    serif;
+  max-width: 700px;
+}
+.nt-servicos-indice .nt-services-heading {
+  margin-bottom: 50px;
+}
+.nt-servicos-indice .nt-service-workspace {
+  display: grid;
+  grid-template-columns: 0.9fr 1.2fr;
+  gap: 0 65px;
+}
+.nt-servicos-indice .nt-service-options {
+  display: block;
+  border: 0;
+  grid-column: 1;
+  margin: 0;
+}
+.nt-servicos-indice .nt-service-options > button {
+  width: 100%;
+  padding: 25px 0;
+  border: 0;
+  border-bottom: 1px solid #c9cbc4;
+  min-height: 100px;
+  background: none;
+}
+.nt-servicos-indice .nt-service-options strong {
+  font-size: 27px;
+  font-weight: 400;
+}
+.nt-servicos-indice .nt-service-options > button:first-child {
+  border-top: 1px solid #c9cbc4;
+}
+.nt-servicos-indice .nt-service-display {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 25px;
+  align-items: stretch;
+}
+.nt-servicos-indice .nt-service-display[hidden] {
+  display: none;
+}
+.nt-servicos-indice .nt-service-number {
+  display: none;
+}
+.nt-servicos-indice .nt-service-description h3 {
+  font-size: 29px;
+  margin: 0 0 15px;
+}
+.nt-servicos-indice .nt-service-description p {
+  font-size: 13px;
+  max-width: 100%;
+}
+.nt-servicos-indice .nt-demo {
+  padding: 30px;
+  min-height: 360px;
+}
+.nt-servicos-indice .nt-service-link {
+  margin-top: 15px;
+  display: inline-flex;
+}
+@media (max-width: 1100px) {
+  .nt-hero-assinada {
+    grid-template-columns: 1.05fr 1fr;
+  }
+  .nt-servicos-indice .nt-service-workspace {
+    gap: 35px;
+  }
+}
+@media (max-width: 760px) {
+  .nt-hero-assinada {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-top: 35px;
+  }
+  .nt-clientes-assinada h2 {
+    font-size: 46px !important;
+  }
+  .nt-clientes-assinada .nt-client-logos {
+    gap: 10px 30px;
+    margin-top: 10px;
+  }
+  .nt-clientes-assinada .nt-client-cell {
+    min-height: 115px;
+  }
+  .nt-clientes-assinada {
+    padding-bottom: 65px;
+  }
+  .nt-servicos-indice .nt-services-heading h2 {
+    font-size: 47px;
+  }
+  .nt-servicos-indice .nt-service-workspace {
+    display: block;
+  }
+  .nt-servicos-indice .nt-service-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 28px;
+  }
+  .nt-servicos-indice .nt-service-options > button {
+    min-height: 70px;
+    padding: 15px 8px 15px 0;
+  }
+  .nt-servicos-indice .nt-service-options > button:nth-child(2) {
+    border-top: 1px solid #c9cbc4;
+  }
+  .nt-servicos-indice .nt-service-options strong {
+    font-size: 17px;
+  }
+  .nt-servicos-indice .nt-service-display {
+    display: flex;
+    gap: 23px;
+  }
+  .nt-servicos-indice .nt-demo {
+    padding: 24px 15px 30px;
+    min-height: 320px;
+  }
+  .nt-servicos-indice .nt-service-description h3 {
+    font-size: 30px;
+  }
+}
+@media (max-width: 370px) {
+  .nt-hero-assinada h1 {
+    font-size: 52px;
+  }
+}
+.nt-hero-assinada {
+  display: block;
+  background: #f6f3ec;
+  padding: 45px var(--nt-gutter) 40px;
+  overflow: hidden;
+  perspective: 1400px;
+}
+.nt-type-scene {
+  height: 460px;
+  margin: 35px 0 20px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(12deg) rotateY(-12deg) rotateZ(-3deg);
+}
+.nt-nova-direcao .nt-type-scene h1,.nt-type-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  font-family: Manrope, Arial, sans-serif;
+  font-size: clamp(80px, 11.5vw, 184px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+.nt-nova-direcao .nt-type-scene h1 {
+  color: #101719;
+  transform: translateZ(23px);
+}
+.nt-type-layer {
+  color: #b6bbb9;
+  transform: translateZ(calc(var(--z) * 1.6px));
+  pointer-events: none;
+}
+.nt-type-layer:first-of-type {
+  filter: drop-shadow(8px 22px 12px #10171526);
+}
+.nt-type-layer em,.nt-nova-direcao .nt-type-scene h1 em {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.03;
+}
+.nt-type-layer em {
+  color: #8a9ac3;
+}
+.nt-nova-direcao .nt-type-scene h1 em {
+  color: #315df4;
+}
+.nt-signed-bottom {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid #c7c9c0;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr auto;
+  align-items: center;
+  gap: 40px;
+  padding-top: 30px;
+}
+.nt-signed-bottom > span {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  line-height: 1.4;
+}
+.nt-signed-bottom .nt-intro {
+  font-size: 14px;
+  max-width: 350px;
+}
+[data-motion="on"] .nt-type-scene {
+  animation: nt-type-perspective 13s ease-in-out infinite;
+}
+@keyframes nt-type-perspective {
+  0%,
+  100% {
+    transform: rotateX(12deg) rotateY(-12deg) rotateZ(-3deg);
+  }
+  50% {
+    transform: rotateX(8deg) rotateY(-5deg) rotateZ(-1deg);
+  }
+}
+@media (max-width: 760px) {
+  .nt-hero-assinada {
+    padding: 35px 22px 30px;
+  }
+  .nt-type-scene {
+    height: 300px;
+    margin: 20px -15px;
+  }
+  .nt-nova-direcao .nt-type-scene h1,.nt-type-layer {
+    font-size: clamp(65px, 15vw, 110px);
+  }
+  .nt-signed-bottom {
+    display: block;
+    padding-top: 25px;
+  }
+  .nt-signed-bottom > span {
+    display: none;
+  }
+  .nt-signed-bottom .nt-intro {
+    font-size: 14px;
+    max-width: 430px;
+    margin-bottom: 25px;
+  }
+  .nt-nova-direcao .nt-type-scene h1 {
+    transform: translateZ(14px);
+  }
+  .nt-type-layer {
+    transform: translateZ(calc(var(--z) * 0.9px));
+  }
+}
+.nt-servicos-indice .nt-services-heading h2{font-size:clamp(44px,4.9vw,70px)}
+@media(max-width:760px){.nt-servicos-indice .nt-services-heading h2{font-size:47px}}

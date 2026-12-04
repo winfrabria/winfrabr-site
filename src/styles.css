@@ -1,0 +1,52 @@
+@import './base.css';
+
+.site-header { position: sticky; top: 0; z-index: 8; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 24px; height: calc(var(--header-height) - 1px); }
+.desktop-nav, .header-actions { display: flex; align-items: center; }
+.desktop-nav { gap: clamp(18px, 2.4vw, 44px); }
+.desktop-nav a { position: relative; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 540; }
+.desktop-nav a::after { content: ''; position: absolute; height: 2px; bottom: 6px; inset-inline: 0; background: var(--blue); transform-origin: left; transform: scaleX(0); transition: transform var(--hover-time) var(--ease-out); }
+.desktop-nav a:is(:hover,:focus-visible,[aria-current])::after { transform: scaleX(1); }
+.nav-contact { min-height: 42px; background: var(--ink); color: white; padding: 10px 18px; font-size: 14px; }
+.nav-contact:is(:hover,:focus-visible,[aria-current]) { background: var(--blue); }
+.header-actions { gap: 8px; }
+.menu-trigger { display: none; width: 44px; height: 44px; place-items: center; border: 1px solid var(--rule); border-radius: 50%; }
+
+.hero h1 :is(span,em) { display: block; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 25px; margin-top: 27px; }
+.hero-actions .link-arrow:hover svg { transform: translateY(2px); }
+
+.services-section { padding-block: clamp(31px,3.2vw,50px) clamp(40px,4.25vw,68px); }
+
+@media (max-width: 1100px) {
+  :root { --gutter: clamp(24px,4vw,48px); --header-height: 68px; }
+  .brand-mark { width: 139px; }
+  .desktop-nav { gap: 20px; }
+}
+@media (max-width: 900px) {
+  .desktop-nav { display: none; }
+  .menu-trigger { display: grid; }
+}
+@media (max-width: 719px) {
+  :root { --gutter: clamp(18px,5.3vw,32px); --header-height: 64px; }
+  .brand-mark { width: 128px; }
+  .nav-contact { min-height: 44px; padding: 8px 15px; font-size: 13px; }
+  .masthead { gap: 12px; }
+  .hero-actions { margin-top: 20px; gap: 6px 14px; }
+  .hero-actions .button { min-height: 47px; padding-inline: 15px; font-size: 14px; gap: 9px; }
+  .hero-actions .link-arrow { gap: 6px; font-size: 14px; }
+  .dialog-header { padding-inline: 20px; }
+}
+@media (max-width: 355px) {
+  .masthead { gap: 8px; }
+  .masthead .brand-mark { width: clamp(96px,31vw,110px); }
+  .nav-contact { gap: 7px; padding-inline: 11px; }
+  .hero-actions { gap: 6px 13px; }
+  .hero-actions :is(a,button) { font-size: 14px; }
+  .header-actions { gap: 6px; }
+}
+.site-experience[data-motion=on] .hero h1 > * { animation: title-settle .8s var(--ease-out) backwards; }
+.hero h1 > :nth-child(2) { animation-delay: 70ms !important; }
+.hero h1 > :nth-child(3) { animation-delay: 140ms !important; }
+@keyframes title-settle { from { opacity: .25; translate: 0 .28em; rotate: -1.2deg; } }
+@media(max-width:370px){.motion-switch {width: 34px;} .header-actions {gap: 3px;}}

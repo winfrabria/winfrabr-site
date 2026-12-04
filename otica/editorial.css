@@ -1,0 +1,214 @@
+.cabecalho {
+  background: var(--creme-editorial);
+  border-bottom: 1px solid #dcd9cf;
+}
+.cabecalho .nav-cta {
+  border-radius: 99px;
+}
+.nav-larga a {
+  position: relative;
+}
+.nav-larga a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 8px;
+  height: 1px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.nav-larga a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+[data-motion='on'] .nav-larga a::after {
+  transition: transform 0.18s ease;
+}
+.entrada-estudio {
+  background: var(--creme-editorial);
+  color: #101112;
+  border-bottom: 1px solid #d8d6cd;
+}
+.entrada-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.91fr) minmax(0, 1.09fr);
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 44px);
+  min-height: clamp(460px, 39vw, 645px);
+  padding-block: clamp(26px, 2.15vw, 42px);
+}
+.entrada-texto {
+  min-width: 0;
+}
+.entrada-oficio {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font: 670 0.75rem/1.35 var(--body);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.entrada-oficio::before {
+  content: '';
+  width: 27px;
+  height: 2px;
+  background: var(--blue);
+}
+.entrada-texto h1 {
+  margin: clamp(21px, 2.4vw, 38px) 0 clamp(18px, 2vw, 32px);
+  font: 475 clamp(46px, 5.45vw, 100px) / 0.955 var(--body);
+  letter-spacing: -0.072em;
+}
+.entrada-texto h1 em {
+  font: italic 400 1.15em/0.82 var(--serif-editorial);
+  letter-spacing: -0.056em;
+  color: #284dc9;
+}
+.entrada-resumo {
+  font-size: clamp(1rem, 1.25vw, 1.3rem);
+  line-height: 1.54;
+  color: #41433e;
+  max-width: 34ch;
+}
+.entrada-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px clamp(18px, 2.2vw, 38px);
+  margin-top: clamp(24px, 2.35vw, 39px);
+}
+.entrada-acoes .botao {
+  border-radius: 99px;
+  gap: 17px;
+  min-height: 48px;
+  padding-inline: 23px;
+}
+.entrada-acoes a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.9rem;
+  font-weight: 630;
+}
+.entrada-acoes a:hover {
+  color: var(--deep);
+}
+.sec.perfil-estudio {
+  background: #f4f1eb;
+  padding-block: clamp(43px, 4.8vw, 80px);
+}
+.perfil-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 7vw, 130px);
+}
+.perfil-conversa {
+  max-width: 530px;
+}
+.perfil-conversa .assinatura-estudio {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+.assinatura-estudio > span:first-child {
+  font: italic 400 clamp(42px, 3.7vw, 68px) / 0.96 var(--serif-editorial);
+  letter-spacing: -0.045em;
+  color: #2549ba;
+}
+.assinatura-estudio .marca {
+  width: min(100%, clamp(202px, 23vw, 376px));
+  height: auto;
+  aspect-ratio: 5.64;
+}
+.perfil-intro {
+  max-width: 31ch;
+  margin: 24px 0 10px;
+  font: 590 clamp(19px, 1.56vw, 26px) / 1.35 var(--body);
+  letter-spacing: -0.032em;
+}
+.perfil-corpo {
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.12vw, 1.13rem);
+  line-height: 1.65;
+  color: #44453f;
+}
+.link-estudio {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 0.91rem;
+  font-weight: 650;
+  color: var(--deep);
+}
+.link-estudio:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.perfil-impressao {
+  width: 100%;
+  overflow: hidden;
+}
+.perfil-impressao img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.7067;
+  object-fit: cover;
+}
+
+.perfil-impressao {
+  border-radius: 4px;
+}
+@media (max-width: 700px) {
+  .entrada-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    min-height: 0;
+    padding-block: 35px 20px;
+  }
+  .entrada-texto h1 {
+    font-size: clamp(49px, 9.4vw, 70px);
+    margin: 14px 0;
+  }
+  .entrada-resumo {
+    max-width: 43ch;
+  }
+  .entrada-acoes {
+    gap: 8px 18px;
+    margin-top: 14px;
+  }
+  .entrada-acoes .botao {
+    min-height: 45px;
+    padding-inline: 16px;
+    gap: 8px;
+  }
+  .entrada-acoes {
+    column-gap: 12px;
+  }
+  .entrada-acoes .botao {
+    font-size: 0.86rem;
+    padding-inline: 14px;
+  }
+  .entrada-acoes a {
+    font-size: 0.83rem;
+    gap: 4px;
+  }
+  .perfil-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+@media (max-width: 365px) {
+  .entrada-texto h1 {
+    font-size: 46px;
+  }
+  .entrada-acoes {
+    gap: 4px 12px;
+  }
+  .entrada-acoes a,
+  .entrada-acoes .botao {
+    font-size: 0.84rem;
+  }
+}

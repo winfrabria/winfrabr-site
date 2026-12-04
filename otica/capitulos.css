@@ -1,0 +1,308 @@
+.duvidas.sec h2 {
+  font: 510 clamp(39px, 4.35vw, 76px) / 1.03 var(--body);
+  letter-spacing: -0.057em;
+}
+.duvidas.sec {
+  background: white;
+  padding-block: clamp(39px, 4.15vw, 72px);
+}
+.duvidas > .limite {
+  max-width: 1190px;
+}
+.duvidas .sobretitulo {
+  margin-bottom: 10px;
+}
+.grupos-perguntas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(25px, 5.3vw, 91px);
+  align-items: start;
+  margin-top: clamp(21px, 2.6vw, 40px);
+}
+.grupo-faq {
+  min-width: 0;
+}
+.grupo-faq > h3 {
+  font: 620 clamp(17px, 1.45vw, 24px) / 1.3 var(--body);
+  letter-spacing: -0.026em;
+  color: #274aad;
+  margin: 0 0 13px;
+}
+.pergunta {
+  border-top: 1px solid #cdd1d5;
+}
+.questoes-do-grupo .pergunta:last-child {
+  border-bottom: 1px solid #cdd1d5;
+}
+.pergunta h4 {
+  font: 600 clamp(1rem, 1.2vw, 1.24rem) / 1.4 var(--body);
+  letter-spacing: -0.029em;
+}
+.pergunta h4 button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 11px 2px;
+  text-align: left;
+}
+.pergunta h4 button:hover,
+.pergunta[data-open='true'] h4 button {
+  color: var(--deep);
+}
+.sinal-pergunta {
+  flex: none;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d1d5dd;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.pergunta[data-open='true'] .sinal-pergunta {
+  color: white;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.sinal-pergunta::before,
+.sinal-pergunta::after {
+  content: '';
+  grid-area: 1/1;
+  width: 11px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.sinal-pergunta::after {
+  transform: rotate(90deg);
+}
+.pergunta[data-open='true'] .sinal-pergunta::after {
+  transform: none;
+}
+.resposta {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.resposta > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.resposta p {
+  border-left: 2px solid #c4ceec;
+  padding-left: 13px;
+  margin: 0 34px 19px 2px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #454b54;
+}
+.pergunta[data-open='true'] .resposta {
+  grid-template-rows: 1fr;
+}
+[data-motion='on'] .resposta {
+  transition: grid-template-rows 0.21s ease;
+}
+[data-motion='on'] .sinal-pergunta::after {
+  transition: transform 0.2s ease;
+}
+.sec.contato {
+  background: #f6f3ed;
+  overflow: clip;
+  padding-block: clamp(35px, 3.8vw, 66px);
+}
+.contato-layout {
+  display: grid;
+  grid-template-columns: 0.84fr 1.16fr;
+  align-items: center;
+  gap: 26px;
+}
+.contato-layout h2 {
+  max-width: none;
+}
+.contato-layout > div > p:not(.sobretitulo) {
+  font-size: clamp(16px, 1.27vw, 20px);
+  color: var(--muted);
+  max-width: 41ch;
+  margin-top: 18px;
+}
+.contato-acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px 20px;
+  margin-top: 23px;
+}
+.contato-acoes > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.95rem;
+  font-weight: 650;
+  min-height: 44px;
+}
+.contato-acoes > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rodape {
+  background: #191c20;
+  color: #f6f5ef;
+  padding-top: clamp(47px, 5.2vw, 85px);
+}
+.rodape-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr 1.05fr;
+  gap: clamp(18px, 3.6vw, 70px);
+}
+.rodape-assinatura .marca {
+  width: 146px;
+}
+.rodape-assinatura .marca img {
+  filter: invert(1) hue-rotate(180deg) saturate(1.7);
+}
+.rodape-assinatura p {
+  margin-top: 10px;
+  color: #c3c6c6;
+  font-size: 0.93rem;
+  max-width: 29ch;
+}
+.rodape h2 {
+  font: 700 0.78rem/1.3 var(--body);
+  letter-spacing: 0.05em;
+  color: #afb4ba;
+  margin: 8px 0 11px;
+}
+.rodape nav,
+.rodape-conversa {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.rodape nav > a,
+.rodape-conversa > a,
+.rodape-conversa > button,
+.rodape-base > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.93rem;
+  text-align: left;
+}
+.rodape a:hover,
+.rodape button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.rodape-base {
+  margin-top: clamp(30px, 3.7vw, 67px);
+  padding-block: 17px 22px;
+  border-top: 1px solid #43474a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #c5c8c8;
+  font-size: 0.82rem;
+}
+.rodape-base a {
+  gap: 7px;
+}
+.rodape-movimento {
+  min-height: 44px;
+  font-size: inherit;
+  color: inherit;
+}
+
+.ideia-palco {
+  width: 100%;
+  min-width: 0;
+  mix-blend-mode: multiply;
+  padding-block: 10px;
+  align-self: center;
+}
+.palavra-ideia {
+  position: relative;
+  width: 100%;
+  max-width: 670px;
+  margin-inline: auto;
+}
+.palavra-ideia img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.ideia-palco[data-camadas='true'] img {
+  opacity: 0;
+}
+.glifo-ideia {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/contact-idea.webp') center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+[data-motion='on'] .glifo-ideia {
+  animation: gesto-letra 3.5s cubic-bezier(0.39, 0.04, 0.32, 1) infinite;
+  animation-play-state: paused;
+}
+[data-motion='on'] .ideia-palco[data-running='true'] .glifo-ideia {
+  animation-play-state: running;
+}
+@keyframes gesto-letra {
+  0%,
+  38%,
+  100% {
+    transform: none;
+  }
+  15% {
+    transform: translateY(calc(-1 * var(--elevacao))) rotate(var(--giro-letra));
+  }
+  28% {
+    transform: translateY(0.4%) rotate(0deg);
+  }
+}
+@media (max-width: 850px) {
+  .rodape-grid {
+    grid-template-columns: 1.35fr 0.9fr 1fr 1.05fr;
+    gap: 17px;
+  }
+}
+@media (max-width: 760px) {
+  .contato-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .ideia-palco {
+    max-width: 530px;
+    justify-self: center;
+  }
+  .rodape-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 22px;
+  }
+  .rodape-assinatura,
+  .rodape-conversa {
+    grid-column: 1/-1;
+  }
+  .rodape nav a,
+  .rodape-conversa a,
+  .rodape-conversa button {
+    min-height: 42px;
+  }
+}
+@media (max-width: 560px) {
+
+  .contato-acoes {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .grupos-perguntas {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+  .grupo-faq > h3 {
+    margin: 0 0 7px;
+  }
+}

@@ -1,0 +1,108 @@
+.palco-revisao {
+  background: linear-gradient(150deg, #edeff1, #b6c7ce 90%);
+}
+.p-prova-app {
+  top: 13%;
+  left: 9%;
+  width: 76%;
+  height: 69%;
+  background: #f7f7f0;
+  transform: rotateY(12deg) rotateX(4deg) rotateZ(-4deg);
+}
+.p-prova-nav {
+  padding: 1.3cqw 2cqw;
+  border-bottom: 1px solid #c3c8ce;
+}
+.p-prova-nav b {
+  font: 650 3cqw/1 var(--display);
+  letter-spacing: -0.04em;
+}
+.p-prova-nav b span {
+  color: var(--blue);
+}
+.p-prova-nav > small {
+  font-size: 1.28cqw;
+  letter-spacing: 0;
+}
+.p-versoes {
+  display: grid;
+  align-content: start;
+  gap: 1.1cqw;
+  margin: 2.4cqw;
+  width: 20cqw;
+}
+.p-versoes > small {
+  color: #606973;
+}
+.p-versoes b {
+  font-size: 1.68cqw;
+  padding: 1cqw;
+}
+.p-versoes .escolhida {
+  background: #dde5fd;
+  color: #29498d;
+  border-radius: 0.4cqw;
+}
+.p-folha {
+  top: 8%;
+  left: 40%;
+  width: 35%;
+  height: 73%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.2cqw 1.8cqw;
+  border-radius: 0;
+  background: #f4f2e8;
+  color: #20487b;
+  transform: translateZ(3cqw) rotateY(-15deg) rotateZ(7deg);
+}
+.p-folha > div {
+  position: absolute;
+  inset: 9cqw 1.7cqw 5cqw;
+  background: var(--botanica) center/cover;
+  z-index: -1;
+}
+.p-folha small,
+.p-folha span {
+  font-size: 1.15cqw;
+  font-weight: 680;
+  letter-spacing: 0.1em;
+}
+.p-folha strong {
+  font: italic 400 3.9cqw/1 var(--serif-editorial);
+  position: absolute;
+  left: 1.8cqw;
+  top: 4.1cqw;
+}
+.palco-revisao[data-ativo='true'] .p-folha {
+  transform: translateZ(5cqw) rotateY(8deg) rotateZ(-4deg);
+}
+.palco-revisao[data-ativo='true'] .p-folha > div {
+  inset: 0;
+}
+.palco-revisao[data-ativo='true'] .p-folha {
+  color: #fff;
+}
+.palco-revisao[data-ativo='true'] .p-folha strong {
+  top: auto;
+  bottom: 5.4cqw;
+  font-size: 8.2cqw;
+  text-shadow: 0 1px 5px #173965;
+}
+.p-parecer {
+  position: absolute;
+  right: 6%;
+  bottom: 11%;
+  background: #253c7e;
+  color: white;
+  padding: 1.35cqw 2.1cqw;
+  border-radius: 0.6cqw;
+  transform: translateZ(7cqw) rotateZ(2deg);
+  box-shadow: 0.4cqw 0.8cqw 2cqw #1737594a;
+}
+.p-parecer b {
+  display: block;
+  font-size: 2.05cqw;
+  margin-top: 0.55cqw;
+}

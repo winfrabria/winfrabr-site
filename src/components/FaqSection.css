@@ -1,0 +1,31 @@
+.faq-section { background: var(--beige); }
+.faq-heading { display: grid; grid-template-columns: 1fr auto; align-items: end; }
+.faq-heading .eyebrow { grid-column: 1 / -1; }
+.faq-heading .link-arrow { color: var(--blue-hover); font-size: 14px; }
+.faq-console { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.91fr); gap: clamp(25px,5.8vw,104px); align-items: start; margin-top: clamp(25px,3vw,55px); padding-top: clamp(20px,2.5vw,44px); border-top: 1px solid #b8b7af; }
+.faq-choices > p { font-size: 13px; font-weight: 540; margin-bottom: 12px; color: var(--muted); }
+.faq-keyboard { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 3px; max-width: 630px; }
+.faq-key { position: relative; width: 100%; min-height: 58px; aspect-ratio: 1.18; border-radius: 6px; text-align: center; isolation: isolate; transition: transform .18s var(--ease-out); }
+.faq-key img { position: absolute; width: 121%; max-width: none; height: 125%; left: -10.5%; top: -8%; object-fit: fill; z-index: -1; pointer-events: none; }
+.faq-key span { display: inline-block; position: relative; max-width: 92%; vertical-align: middle; font-size: clamp(12px,.9vw,16px); font-weight: 650; line-height: 1.1; letter-spacing: -.025em; }
+.faq-key[aria-selected=true] { color: white; transform: translateY(3px); }
+.faq-key[aria-selected=false]:hover { transform: translateY(-3px); }
+.faq-key:active { transform: translateY(5px); }
+.faq-stage { display: grid; grid-template-columns: 1fr; }
+.faq-index { font-size: 12px; color: var(--blue-hover); letter-spacing: .08em; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.faq-answer { grid-column: 1; grid-row: 2; visibility: hidden; }
+.faq-answer[aria-hidden=false] { visibility: visible; animation: rise .28s var(--ease-out); }
+.faq-answer h3 { font-size: clamp(24px,2.15vw,40px); font-weight: 480; letter-spacing: -.055em; line-height: 1.15; max-width: 28ch; }
+.faq-answer p { color: var(--muted); font-size: clamp(15px,1.1vw,20px); line-height: 1.55; margin-top: 13px; max-width: 54ch; }
+@media(max-width:850px) {
+  .faq-console { grid-template-columns: 1fr; gap: 22px; }
+  .faq-keyboard { max-width: 490px; }
+}
+@media(max-width:565px) {
+  .faq-heading { display: block; }
+  .faq-heading .link-arrow { margin-top: 6px; }
+  .faq-keyboard { grid-template-columns: repeat(3,minmax(0,1fr)); max-width: 360px; gap: 5px; }
+  .faq-key { aspect-ratio: auto; height: 54px; min-height: 54px; }
+  .faq-key span { max-width: 93%; font-size: 12px; }
+  .faq-console { margin-top: 10px; }
+}

@@ -1,0 +1,202 @@
+
+.nv-dupla {
+  background: #315df4;
+  color: white;
+  grid-template-columns: 1fr 1.1fr;
+}
+.nv-dupla h1 {
+  font-weight: 500;
+  font-size: clamp(58px, 6vw, 98px);
+}
+.nv-dupla em {
+  color: white;
+}
+.nv-dupla .nv-hero-copy > p {
+  color: #eef1ff;
+}
+.nv-dupla .nv-actions button {
+  background: #fff;
+  color: #132768;
+}
+.nv-dupla .nv-hero-bottom {
+  border-color: #ffffff35;
+}
+.nv-duo {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(-13deg) rotateX(6deg);
+  transform-style: preserve-3d;
+}
+.nv-laptop {
+  position: absolute;
+  top: 48px;
+  left: 16px;
+  transform: rotateZ(-7deg);
+  transform-style: preserve-3d;
+}
+.nv-laptop-screen {
+  width: 516px;
+  height: 342px;
+  border: 11px solid #d8dbdc;
+  border-top-width: 15px;
+  background: #15171a;
+  border-radius: 18px 18px 9px 9px;
+  overflow: hidden;
+  box-shadow:
+    0 0 0 2px #969da2,
+    5px 4px 0 #b7bcbd,
+    25px 20px 48px #05104e55;
+}
+.nv-laptop-screen .nv-mini {
+  transform: scale(0.825);
+  transform-origin: top left;
+}
+.nv-laptop-base {
+  position: absolute;
+  left: -4px;
+  top: 341px;
+  width: 524px;
+  height: 180px;
+  transform: rotateX(64deg);
+  transform-origin: top;
+  background: linear-gradient(125deg, #f5f5ef, #b9bfc3);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 9px 0 #8d949a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 35px;
+}
+.nv-keyboard {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+.nv-keyboard i {
+  background: #fafaf6;
+  box-shadow: 0 2px #909699;
+  height: 18px;
+  border-radius: 3px;
+}
+.nv-keyboard i:last-child {
+  background: #315df4;
+}
+.nv-trackpad {
+  border: 1px solid #a6aeb2;
+  width: 125px;
+  height: 44px;
+  border-radius: 4px;
+  margin: 13px;
+}
+.nv-duo-phone {
+  position: absolute;
+  right: 24px;
+  top: 120px;
+  transform: rotateZ(8deg) translateZ(65px);
+  box-shadow: 22px 36px 40px #0611534d;
+  border-radius: 30px;
+}
+.nv-duo-phone .nv-mini {
+  width: 210px;
+  min-width: 210px;
+  height: 370px;
+}
+.nv-duo-phone .nt-phone {
+  transform: scale(0.824);
+  transform-origin: top left;
+}
+.nv-services-dupla {
+  background: #f6f3ec;
+}
+.nv-services-dupla .nv-service-body {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 30px;
+}
+.nv-services-dupla .nv-tabs {
+  flex-direction: column;
+  border: 0;
+  gap: 8px;
+  margin: 0;
+  justify-content: start;
+}
+.nv-services-dupla .nv-tabs button {
+  background: white;
+  border: 1px solid #dfdfd7;
+  padding: 20px;
+  flex: none;
+  min-height: 80px;
+}
+.nv-services-dupla .nv-tabs button[aria-selected="true"] {
+  background: #315df4;
+  color: white;
+  border-color: #315df4;
+}
+.nv-services-dupla .nv-tabs .nv-tab-number {
+  display: none;
+}
+.nv-services-dupla .nv-detail {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 22px;
+  align-items: stretch;
+}
+.nv-services-dupla .nv-detail-copy {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+  align-items: start;
+}
+.nv-services-dupla .nv-detail-copy > .nv-eyebrow {
+  display: none;
+}
+.nv-services-dupla .nv-detail-copy h3 {
+  margin: 0;
+  grid-row: span 2;
+}
+.nv-services-dupla .nv-example {
+  background: #e9e6dc;
+  aspect-ratio: 2.3;
+  min-height: 320px;
+}
+[data-motion="on"] .nv-scene[data-visible="yes"] .nv-duo {
+  animation: nv-breathe 6s ease-in-out infinite;
+}
+@media (max-width: 760px) {
+  .nv-dupla h1 {
+    font-size: 63px;
+  }
+  .nv-dupla .nv-scene {
+    height: 330px;
+  }
+  .nv-dupla .nv-hero-art {
+    margin-top: 20px;
+  }
+  .nv-services-dupla .nv-service-body {
+    display: block;
+  }
+  .nv-services-dupla .nv-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .nv-services-dupla .nv-tabs button {
+    min-width: 0;
+    min-height: 62px;
+    padding: 14px;
+    gap: 9px;
+    font-size: 11px;
+  }
+  .nv-services-dupla .nv-detail-copy {
+    display: block;
+  }
+  .nv-services-dupla .nv-detail-copy h3 {
+    margin-bottom: 15px;
+  }
+  .nv-services-dupla .nv-example {
+    aspect-ratio: auto;
+    min-height: 270px;
+  }
+}

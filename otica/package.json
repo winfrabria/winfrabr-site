@@ -1,0 +1,14 @@
+{
+  "name": "winfrabr-otica",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node servir.mjs --dev",
+    "build": "node servir.mjs --build",
+    "preview": "node servir.mjs",
+    "test": "node verificar.mjs",
+    "vistas": "node gerar-vistas.mjs"
+  },
+  "dependencies": { "three": "0.187.0" },
+  "devDependencies": { "playwright-core": "^1.56.0" }
+}

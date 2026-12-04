@@ -1,0 +1,12 @@
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('./midia/instrument-serif-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --creme-editorial: #f6f3ec;
+  --tinta-editorial: #151616;
+  --serif-editorial: 'Instrument Serif', Georgia, serif;
+}

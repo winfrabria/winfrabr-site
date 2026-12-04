@@ -1,0 +1,200 @@
+
+.nt-hero-imersa {
+  background: #0a0a0a;
+  color: white;
+  padding-top: 65px;
+  text-align: center;
+  overflow: hidden;
+}
+.nt-immersive-head h1 {
+  font-size: clamp(58px, 7.4vw, 120px);
+  margin: 26px 0;
+}
+.nt-hero-imersa h1 em {
+  color: #9baeff;
+}
+.nt-immersive-head .nt-intro {
+  max-width: 500px;
+  color: #b3b6bc;
+  margin: 0 auto 25px;
+  font-size: 15px;
+}
+.nt-immersive-head .nt-acoes {
+  justify-content: center;
+}
+.nt-hero-imersa .nt-cta {
+  background: #315df4;
+}
+.nt-hero-imersa .nt-palco {
+  height: clamp(280px, 33vw, 470px);
+  margin: -6px -4vw -35px;
+}
+.nt-palco-imersa .nt-object-site {
+  display: none;
+}
+.nt-palco-imersa .nt-object-software {
+  width: 770px;
+  left: 95px;
+  top: 100px;
+  --rest: rotateX(11deg) rotateY(13deg) rotateZ(-4deg);
+  z-index: 1;
+}
+.nt-palco-imersa .nt-object-app {
+  width: 240px;
+  left: 825px;
+  top: 20px;
+  --rest: rotateY(-20deg) rotateZ(6deg);
+}
+.nt-palco-imersa .nt-object > .nt-tela {
+  box-shadow:
+    0 3px #717682,
+    0 6px #babfcd,
+    0 9px #5c6171,
+    0 25px 75px #0009;
+}
+.nt-clientes-imersa {
+  display: grid;
+  grid-template-columns: 0.9fr 1.4fr;
+  gap: 75px;
+  align-items: center;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+.nt-clientes-imersa .nt-client-heading h2 {
+  font-size: clamp(35px, 4vw, 60px);
+  max-width: 320px;
+}
+.nt-clientes-imersa .nt-client-logos {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  border-top: 1px solid #dddcd6;
+  border-left: 1px solid #dddcd6;
+}
+.nt-clientes-imersa .nt-client-cell {
+  border-bottom: 1px solid #dddcd6;
+  border-right: 1px solid #dddcd6;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 165px;
+  transition: background 0.4s;
+}
+.nt-clientes-imersa .nt-client-cell > span {
+  font-size: 9px;
+  color: #7c7d78;
+}
+.nt-clientes-imersa .nt-client-cell:hover {
+  background: #f6f3ec;
+}
+.nt-servicos-cinema {
+  background: #0a0a0a;
+  color: white;
+}
+.nt-servicos-cinema .nt-services-heading {
+  grid-template-columns: 1fr 230px;
+}
+.nt-servicos-cinema .nt-services-heading h2 {
+  max-width: 730px;
+}
+.nt-servicos-cinema .nt-services-heading p {
+  color: #a3a5a9;
+}
+.nt-servicos-cinema .nt-service-options {
+  border-color: #424244;
+}
+.nt-servicos-cinema .nt-service-options > button {
+  border-color: #424244;
+  color: #aaaeb4;
+}
+.nt-servicos-cinema .nt-service-options > [aria-selected="true"] {
+  background: #315df4;
+  color: white;
+}
+.nt-servicos-cinema .nt-service-display {
+  grid-template-columns: 1fr 1.6fr;
+  gap: 60px;
+  min-height: 420px;
+}
+.nt-servicos-cinema .nt-demo {
+  background: #171a21;
+  min-height: 410px;
+  padding: 35px 45px;
+}
+.nt-servicos-cinema .nt-demo > .nt-tela {
+  transform: perspective(1000px) rotateY(-8deg) rotateZ(-2deg);
+  box-shadow:
+    4px 5px #566177,
+    10px 20px 30px #0003;
+}
+.nt-servicos-cinema .nt-service-description > p {
+  color: #a3a5a9;
+}
+.nt-servicos-cinema .nt-service-link,.nt-servicos-cinema .nt-service-number {
+  color: #9daeff;
+}
+.nt-servicos-cinema .nt-demo-label {
+  color: #c6cbd6;
+}
+.nt-servicos-cinema .nt-examples-note {
+  color: #989ca3;
+}
+@media (max-width: 1100px) {
+  .nt-clientes-imersa {
+    gap: 35px;
+  }
+  .nt-servicos-cinema .nt-service-display {
+    gap: 30px;
+  }
+}
+@media (max-width: 760px) {
+  .nt-hero-imersa {
+    padding-top: 40px;
+  }
+  .nt-immersive-head h1 {
+    font-size: clamp(47px, 9.9vw, 72px);
+    margin: 23px 0;
+  }
+  .nt-immersive-head .nt-intro {
+    font-size: 14px;
+  }
+  .nt-hero-imersa .nt-palco {
+    height: 260px;
+    margin: 0 -50px -15px;
+  }
+  .nt-clientes-imersa .nt-client-logos {
+    margin-top: 30px;
+  }
+  .nt-clientes-imersa .nt-client-cell {
+    min-height: 135px;
+    gap: 15px;
+  }
+  .nt-servicos-cinema .nt-services-heading {
+    display: block;
+  }
+  .nt-servicos-cinema .nt-service-display {
+    display: flex;
+    min-height: 0;
+  }
+  .nt-servicos-cinema .nt-demo {
+    padding: 28px 17px 35px;
+    min-height: 320px;
+  }
+  .nt-servicos-cinema .nt-demo > .nt-tela {
+    transform: perspective(1000px) rotateY(-3deg) rotateZ(-1deg);
+  }
+}
+.nt-palco-imersa .nt-object-app {
+  display: none;
+}
+.nt-palco-imersa .nt-object-software {
+  width: 760px;
+  left: 30px;
+  top: 90px;
+}
+.nt-palco-imersa .nt-object-auto {
+  display: block;
+  width: 570px;
+  left: 645px;
+  top: 200px;
+  --rest: rotateX(8deg) rotateY(-18deg) rotateZ(5deg) translateZ(60px);
+  z-index: 2;
+}

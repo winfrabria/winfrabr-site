@@ -1,0 +1,320 @@
+
+.en-hero-comando {
+  background: #11161c;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 20px;
+  align-items: center;
+  min-height: 740px;
+  overflow: hidden;
+}
+.en-hero-comando .en-copy > p {
+  color: #a4afbb;
+}
+.en-hero-comando em {
+  color: #90a8ff;
+}
+.en-hero-comando .en-kicker {
+  color: #a4afbb;
+  font-size: 9px;
+}
+.en-hero-comando h1 {
+  font-size: clamp(48px, 4.8vw, 78px);
+}
+.en-hero-comando .en-actions > a {
+  color: #c5cdd3;
+}
+.en-hero-comando .en-hero-bottom {
+  border-color: #ffffff1a;
+}
+.en-hero-comando .en-hero-bottom > span:nth-child(2) {
+  color: #77828e;
+}
+.en-command-area {
+  position: relative;
+  min-height: 520px;
+  padding: 28px 0 80px;
+  perspective: 1400px;
+  isolation: isolate;
+}
+.en-command {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(145deg, #242c37, #171e28);
+  border: 1px solid #4d596a;
+  border-radius: 14px;
+  padding: 27px;
+  width: 82%;
+  box-shadow:
+    8px 8px #0b0e14,
+    24px 24px 40px #0004;
+  transform: rotateY(-6deg) rotateX(3deg);
+}
+.en-command > label {
+  font-size: 19px;
+  letter-spacing: -0.03em;
+  display: block;
+  margin-bottom: 20px;
+}
+.en-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #4a5667;
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-height: 43px;
+  background: #121821;
+}
+.en-search > span {
+  color: #8391a6;
+  font-size: 19px;
+}
+.en-search input {
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  color: #e2e8ed;
+  font: 12px/1.5 Manrope;
+  border: 0;
+  outline: 0;
+  min-height: 30px;
+}
+.en-search input::placeholder {
+  color: #9aa6b8;
+}
+.en-search:focus-within {
+  border-color: #8ea7ff;
+  box-shadow: 0 0 0 2px #315df444;
+}
+.en-command-options {
+  display: flex;
+  flex-direction: column;
+  margin: 16px 0;
+  gap: 5px;
+}
+.en-command-options > button {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  text-align: left;
+  padding: 13px;
+  min-height: 47px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #dce1eb;
+}
+.en-command-options > button[aria-pressed="true"] {
+  background: #315df4;
+  color: #fff;
+  border-color: #6f90ff;
+}
+.en-command-options > button > span {
+  font-size: 9px;
+  opacity: 0.6;
+}
+.en-command-options strong {
+  font-size: 13px;
+  font-weight: 450;
+}
+.en-command-options i {
+  margin-left: auto;
+  font-style: normal;
+}
+.en-command-options > p {
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 12px 0;
+  color: #aab5c6;
+}
+.en-command > small {
+  font-size: 9px;
+  color: #91a0b5;
+}
+.en-command-preview {
+  position: absolute;
+  z-index: 1;
+  width: 400px;
+  right: -40px;
+  bottom: 0;
+  transform: perspective(1400px) rotateY(-19deg) rotateX(8deg) rotateZ(6deg);
+  opacity: 0.95;
+  box-shadow:
+    5px 6px #6a7483,
+    20px 20px 40px #0004;
+  border-radius: 12px;
+  background: #fff;
+}
+.en-command-preview .ep-product {
+  width: 600px;
+  transform: scale(0.66667);
+  transform-origin: top left;
+  height: 360px;
+  border-radius: 12px;
+}
+.en-command-preview .en-preview {
+  height: 240px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.en-command-preview > span {
+  display: block;
+  padding: 14px;
+  background: #dfe5eb;
+  color: #526475;
+  font-size: 8px;
+  text-align: center;
+  border-radius: 0 0 10px 10px;
+  letter-spacing: 0.06em;
+}
+.en-services-comando {
+  background: #f1f2ed;
+}
+.en-services-comando .en-service-workspace {
+  display: grid;
+  grid-template-columns: 0.6fr 1.4fr;
+  gap: 35px;
+}
+.en-services-comando .en-service-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+}
+.en-services-comando .en-service-tabs > button {
+  background: #fff;
+  min-height: 76px;
+  flex: none;
+  border-radius: 7px;
+}
+.en-services-comando .en-service-tabs > button[aria-selected="true"] {
+  background: #111a25;
+  border-color: #111a25;
+  color: #fff;
+  box-shadow: 4px 5px #b8c3d4;
+}
+.en-services-comando .en-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+}
+.en-services-comando .en-panel-text > .en-kicker {
+  display: none;
+}
+.en-services-comando .en-panel-text h3 {
+  margin: 0 0 15px;
+}
+.en-services-comando .en-panel-text p {
+  max-width: 100%;
+}
+.en-services-comando .en-service-cta {
+  margin-top: 6px;
+}
+.en-services-comando .en-live {
+  border: 1px solid #d8dfd1;
+  background: #fff;
+  padding: 25px;
+}
+@media (min-width: 1900px) {
+  .en-command-preview {
+    right: 0;
+  }
+}
+@media (max-width: 1100px) {
+  .en-hero-comando {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  .en-hero-comando h1 {
+    font-size: 51px;
+  }
+  .en-command {
+    width: 95%;
+    padding: 22px;
+  }
+  .en-command-preview {
+    width: 330px;
+    right: -20px;
+  }
+  .en-command-preview .ep-product {
+    transform: scale(0.55);
+  }
+  .en-command-preview .en-preview {
+    height: 198px;
+  }
+}
+@media (max-width: 760px) {
+  .en-hero-comando { display:block; min-height:0; }
+  .en-hero-comando h1 {
+    font-size: clamp(42px, 10.4vw, 65px);
+  }
+  .en-command-area {
+    min-height: 545px;
+    margin-top: 22px;
+    padding: 0 0 145px;
+  }
+  .en-command {
+    width: 100%;
+    padding: 22px 19px;
+    transform: none;
+  }
+  .en-command > label {
+    font-size: 19px;
+  }
+  .en-search input {
+    font-size: 11px;
+  }
+  .en-command-options > button {
+    min-height: 48px;
+  }
+  .en-command-preview {
+    width: 260px;
+    bottom: 7px;
+    right: 8px;
+    transform: rotateY(-10deg) rotateX(8deg) rotateZ(6deg);
+  }
+  .en-command-preview .ep-product {
+    transform: scale(0.43333);
+  }
+  .en-command-preview .en-preview {
+    height: 156px;
+  }
+  .en-command-preview > span {
+    padding: 10px;
+    font-size: 6px;
+  }
+  .en-services-comando .en-service-workspace {
+    display: block;
+  }
+  .en-services-comando .en-service-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 28px;
+    gap: 8px;
+  }
+  .en-services-comando .en-service-tabs > button {
+    min-height: 65px;
+  }
+  .en-services-comando .en-live {
+    padding: 15px 8px;
+  }
+}
+@media (max-width: 365px) {
+  .en-command {
+    padding: 18px 14px;
+  }
+  .en-command-preview {
+    width: 240px;
+  }
+  .en-command-preview .ep-product {
+    transform: scale(0.4);
+  }
+  .en-command-preview .en-preview {
+    height: 144px;
+  }
+  .en-command-area {
+    min-height: 530px;
+  }
+}

@@ -1,0 +1,347 @@
+.navegar-estudos {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 29px);
+  border-top: 1px solid #b7bcc6;
+  font-size: 0.85rem;
+  font-weight: 620;
+}
+.navegar-estudos a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+}
+.navegar-estudos a:last-child {
+  margin-left: auto;
+}
+.navegar-estudos a:hover {
+  color: var(--deep);
+  text-decoration: underline;
+}
+.entrada-conectada.entrada-agenda {
+  background: #e6eafb;
+}
+.entrada-agenda .orbita-produto {
+  background: #e6eafb;
+}
+.entrada-conectada.entrada-assinatura,
+.entrada-assinatura .orbita-produto {
+  background: #eee9df;
+}
+.entrada-conectada.entrada-fluxo,
+.entrada-fluxo .orbita-produto {
+  background: #172239;
+  color: #fff;
+}
+.entrada-fluxo .entrada-texto h1 em,
+.entrada-fluxo .entrada-oficio,
+.entrada-fluxo .entrada-resumo,
+.entrada-fluxo figcaption span,
+.entrada-fluxo .controle-orbita > span {
+  color: #c5d4ff;
+}
+.entrada-fluxo .controle-orbita > div {
+  background: #23334f;
+  border-color: #6b7c97;
+}
+.entrada-fluxo .acao-inscricao {
+  background: #d0dcff;
+  color: #20386c;
+}
+.entrada-conectada.entrada-loja,
+.entrada-loja .orbita-produto {
+  background: #e3eaf1;
+}
+.entrada-conectada.entrada-busca,
+.entrada-busca .orbita-produto {
+  background: #ece9e1;
+}
+.entrada-assinatura .entrada-texto h1,
+.entrada-busca .entrada-texto h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.064em;
+}
+@media (min-width: 861px) {
+  .entrada-agenda .entrada-layout,
+  .entrada-loja .entrada-layout {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.78fr);
+  }
+  .entrada-agenda .produto-conectado,
+  .entrada-loja .produto-conectado {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .entrada-agenda .entrada-texto,
+  .entrada-loja .entrada-texto {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .entrada-assinatura .entrada-texto {
+    border-top: 2px solid #41403b;
+    padding-top: 20px;
+  }
+  .entrada-busca .entrada-oficio {
+    letter-spacing: 0.15em;
+  }
+  .entrada-fluxo .entrada-texto h1 {
+    font-family: var(--display);
+    font-weight: 450;
+  }
+}
+@media (max-width: 560px) {
+  .navegar-estudos {
+    flex-wrap: wrap;
+    gap: 0 13px;
+  }
+  .navegar-estudos a {
+    min-height: 38px;
+  }
+}
+
+.entrada-conectada.entrada-fluxo .navegar-estudos {
+  border-color: #44536d;
+}
+.entrada-conectada.entrada-fluxo a:hover {
+  color: #dce5ff;
+}
+.entrada-assinatura .entrada-texto h1 em,
+.entrada-busca .entrada-texto h1 em {
+  font-family: var(--serif-editorial);
+}
+.entrada-fluxo .entrada-texto h1 em {
+  font: inherit;
+  letter-spacing: inherit;
+}
+@media (min-width: 1051px) {
+  .entrada-camadas .entrada-layout {
+    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+  }
+  .entrada-busca .entrada-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .entrada-busca .entrada-texto h1 {
+    font-size: clamp(58px, 5.05vw, 87px);
+  }
+}
+
+/* Uma folha de aprovação: manchete e leitura em cima, documento e decisão lado a lado. */
+@media (min-width: 941px) {
+  .entrada-assinatura .entrada-layout {
+    display: block;
+    padding-block: 22px 18px;
+    min-height: 0;
+  }
+  .entrada-assinatura .entrada-texto {
+    border: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1.64fr) minmax(260px, 1fr);
+    column-gap: 4vw;
+    align-items: start;
+  }
+  .entrada-assinatura .entrada-oficio {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .entrada-assinatura .entrada-texto h1 {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 9px 0 14px;
+    font-size: clamp(44px, 4.6vw, 82px);
+  }
+  .entrada-assinatura .entrada-resumo {
+    grid-column: 2;
+    grid-row: 1/3;
+    max-width: 46ch;
+    align-self: center;
+  }
+  .entrada-assinatura .entrada-acoes {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+    gap: 13px;
+    justify-content: start;
+  }
+  .entrada-assinatura .produto-conectado {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 1fr);
+    grid-template-rows: 1fr auto;
+    gap: 4px 4vw;
+    align-items: center;
+    border-top: 1px solid #ada798;
+    margin-top: 16px;
+    padding-top: 8px;
+  }
+  .entrada-assinatura .orbita-produto {
+    grid-column: 1;
+    grid-row: 1/3;
+    max-height: 320px;
+    min-height: 215px;
+    aspect-ratio: auto;
+    height: clamp(218px, 23vw, 320px);
+  }
+  .entrada-assinatura .controle-orbita {
+    grid-column: 2;
+    grid-row: 2;
+    justify-content: start;
+  }
+  .entrada-assinatura figcaption {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    border-top: 0;
+    gap: 17px;
+    margin: 0;
+  }
+  .entrada-assinatura #nome-produto {
+    font:
+      400 clamp(22px, 2.5vw, 36px) / 1.08 Georgia,
+      serif;
+  }
+  .entrada-assinatura figcaption span {
+    max-width: 32ch;
+  }
+  /* O fluxo se lê da esquerda para a direita em uma faixa de trabalho. */
+  .entrada-fluxo .entrada-layout {
+    display: block;
+    min-height: 0;
+    padding-block: 26px 20px;
+  }
+  .entrada-fluxo .entrada-texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(280px, 0.78fr);
+    gap: 5px 7vw;
+    align-items: start;
+  }
+  .entrada-fluxo .entrada-oficio {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .entrada-fluxo .entrada-texto h1 {
+    grid-column: 1;
+    grid-row: 2/4;
+    margin: 5px 0 0;
+    font-size: clamp(40px, 4.5vw, 79px);
+  }
+  .entrada-fluxo .entrada-texto h1 br {
+    display: none;
+  }
+  .entrada-fluxo .entrada-texto h1 em:before {
+    content: ' ';
+  }
+  .entrada-fluxo .entrada-resumo {
+    grid-column: 2;
+    grid-row: 1/3;
+    max-width: 43ch;
+    line-height: 1.4;
+  }
+  .entrada-fluxo .entrada-acoes {
+    grid-column: 2;
+    grid-row: 3;
+    margin-top: 4px;
+  }
+  .entrada-fluxo .produto-conectado {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 17px;
+    margin-top: 16px;
+    border-top: 1px solid #475571;
+    padding-top: 8px;
+  }
+  .entrada-fluxo .orbita-produto {
+    grid-column: 1/-1;
+    height: clamp(210px, 19vw, 320px);
+    max-width: 900px;
+    justify-self: center;
+    width: 100%;
+    aspect-ratio: auto;
+  }
+  .entrada-fluxo figcaption {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: space-between;
+    border-top: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .entrada-fluxo .controle-orbita {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    border-left: 1px solid #5d6a85;
+    padding-left: 12px;
+    margin: 0;
+  }
+}
+.entrada-loja .orbita-produto {
+  border-radius: 50% 50% 5px 5px;
+}
+.acabamentos {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.acabamentos button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  border: 1px solid #a9b5c0;
+  padding: 5px 9px;
+  border-radius: 19px;
+  font-size: 0.76rem;
+  color: #253343;
+}
+.acabamentos button[aria-pressed='true'] {
+  border-color: #314c86;
+  background: #fff;
+}
+.acabamentos i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid #647b99;
+  background: #315df4;
+}
+.acabamentos button:last-child i {
+  background: linear-gradient(35deg, #818c97, #f2f5f8 54%, #9ca5b0);
+}
+@media (max-width: 760px) {
+  .entrada-agenda .entrada-layout,
+  .entrada-loja .entrada-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .entrada-agenda .entrada-texto,
+  .entrada-loja .entrada-texto {
+    display: contents;
+  }
+  .entrada-agenda .entrada-oficio,
+  .entrada-loja .entrada-oficio {
+    grid-row: 1;
+  }
+  .entrada-agenda .entrada-texto h1,
+  .entrada-loja .entrada-texto h1 {
+    grid-row: 2;
+    margin: 0;
+  }
+  .entrada-agenda .entrada-resumo,
+  .entrada-loja .entrada-resumo {
+    grid-row: 3;
+  }
+  .entrada-agenda .produto-conectado,
+  .entrada-loja .produto-conectado {
+    grid-row: 4;
+  }
+  .entrada-agenda .entrada-acoes,
+  .entrada-loja .entrada-acoes {
+    grid-row: 5;
+    margin: 0;
+  }
+}

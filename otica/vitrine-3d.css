@@ -1,0 +1,150 @@
+.entrada-conectada .entrada-layout {
+  grid-template-columns: minmax(0, 0.77fr) minmax(0, 1.23fr);
+  gap: clamp(15px, 3vw, 54px);
+  padding-block: clamp(18px, 2.3vw, 38px);
+  min-height: clamp(470px, 41vw, 715px);
+}
+.entrada-conectada .entrada-texto h1 {
+  letter-spacing: -0.052em;
+  font-size: clamp(48px, 5.2vw, 94px);
+}
+@media (max-width: 760px) {
+  .entrada-conectada .entrada-layout {
+    grid-template-columns: 1fr;
+    max-width: 620px;
+    min-height: 0;
+    gap: 12px;
+    padding-block: 26px 22px;
+  }
+  .entrada-conectada .entrada-texto h1 {
+    font-size: clamp(46px, 8.8vw, 65px);
+    margin: 13px 0;
+  }
+  .entrada-conectada .entrada-acoes {
+    margin-top: 14px;
+  }
+}
+.produto-conectado {
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  scroll-margin-top: 82px;
+}
+.orbita-produto {
+  position: relative;
+  aspect-ratio: 5 / 3;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  isolation: isolate;
+  background: #f6f3ec;
+}
+.orbita-produto:active {
+  cursor: grabbing;
+}
+.orbita-produto :is(img, video, canvas) {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.orbita-produto :is(video, canvas) {
+  visibility: hidden;
+}
+.orbita-produto [data-visivel='true'] {
+  visibility: visible;
+}
+.controle-orbita,
+.controle-orbita > div,
+.produto-conectado figcaption,
+.acao-inscricao {
+  display: flex;
+  align-items: center;
+}
+.controle-orbita {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: -3px;
+}
+.controle-orbita > span {
+  font-size: 0.72rem;
+  color: #545963;
+}
+.controle-orbita > div {
+  border: 1px solid #c8c7c0;
+  border-radius: 30px;
+  background: #fff8;
+  padding: 0 2px;
+}
+.controle-orbita button {
+  width: 38px;
+  min-height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 30px;
+}
+.controle-orbita button:hover {
+  background: #e2e8fc;
+  color: var(--deep);
+}
+.produto-conectado figcaption {
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #c9c7bf;
+  margin-top: 9px;
+  padding-top: 11px;
+}
+.produto-conectado figcaption strong,
+.produto-conectado figcaption span {
+  display: block;
+}
+.produto-conectado figcaption strong {
+  font: 650 clamp(17px, 1.35vw, 23px) / 1.2 var(--body);
+  letter-spacing: -0.04em;
+}
+.produto-conectado figcaption span {
+  font-size: 0.82rem;
+  color: #4c5360;
+  line-height: 1.36;
+  margin-top: 3px;
+}
+.acao-inscricao {
+  flex-shrink: 0;
+  min-height: 44px;
+  gap: 10px;
+  padding: 7px 17px;
+  border-radius: 24px;
+  background: #233879;
+  color: white;
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.acao-inscricao:hover {
+  background: #2448b4;
+}
+@media (max-width: 760px) {
+  .controle-orbita button {
+    min-height: 40px;
+  }
+}
+@media (max-width: 450px) {
+  .produto-conectado figcaption {
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .produto-conectado figcaption > div {
+    flex: 1 1 135px;
+  }
+  .acao-inscricao {
+    font-size: 0.78rem;
+    padding-inline: 12px;
+  }
+  .controle-orbita {
+    margin-top: -2px;
+  }
+}
+
+
