@@ -9,19 +9,40 @@ function useVisibilidade(ref) {
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        (element.dataset.visible = entry.isIntersecting ? "yes" : "no"),
-      { rootMargin: "80px" },
-    );
-    const visibility = () =>
-      (element.dataset.hidden = document.hidden ? "yes" : "no");
+    let frame = 0;
+    const visibility = () => {
+      const rect = element.getBoundingClientRect();
+      const visible =
+        rect.width > 0 && rect.height > 0 &&
+        rect.bottom >= -80 && rect.top <= window.innerHeight + 80 &&
+        rect.right >= -80 && rect.left <= window.innerWidth + 80
+          ? "yes" : "no";
+      const hidden = document.hidden ? "yes" : "no";
+      if (element.dataset.visible !== visible) element.dataset.visible = visible;
+      if (element.dataset.hidden !== hidden) element.dataset.hidden = hidden;
+    };
+    const schedule = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        visibility();
+      });
+    };
+    const observer = new IntersectionObserver(schedule, { rootMargin: "80px" });
     observer.observe(element);
     visibility();
     document.addEventListener("visibilitychange", visibility);
+    // Recheck after restored scroll positions and anchor navigation.
+    window.addEventListener("pageshow", visibility);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
+      cancelAnimationFrame(frame);
       observer.disconnect();
       document.removeEventListener("visibilitychange", visibility);
+      window.removeEventListener("pageshow", visibility);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [ref]);
 }
