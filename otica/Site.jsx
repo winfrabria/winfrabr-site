@@ -24,21 +24,6 @@ const routes = [
   ["duvidas", "Dúvidas"],
   ["contato", "Contato"],
 ];
-const requestedMotion = new URLSearchParams(location.search).get("motion");
-const motionPreferenceKey = "winfrabr:motion";
-function savedMotion() {
-  try {
-    const preference = localStorage.getItem(motionPreferenceKey);
-    return preference === "on" ? true : preference === "off" ? false : null;
-  } catch {
-    return null;
-  }
-}
-function initialMotion() {
-  if (requestedMotion === "full") return true;
-  if (requestedMotion === "off") return false;
-  return savedMotion() ?? !matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 function Header({ openBrief }) {
   const [menu, setMenu] = useState(false),
     bar = useRef(null),
@@ -114,8 +99,8 @@ function Header({ openBrief }) {
   );
 }
 export default function App({ abertura: Abertura, metodo: MetodoPagina = Metodo }) {
-  const [motion, setMotion] = useState(initialMotion),
-    manual = useRef(savedMotion() !== null);
+  // Toda visita começa animada; a pausa no rodapé vale só para a página aberta.
+  const [motion, setMotion] = useState(true);
   const [brief, setBrief] = useState(false),
     [draft, setDraft] = useState(emptyDraft),
     [step, setStep] = useState(0);
@@ -137,19 +122,6 @@ export default function App({ abertura: Abertura, metodo: MetodoPagina = Metodo 
   useEffect(() => {
     document.documentElement.dataset.motion = motion ? "on" : "off";
   }, [motion]);
-  useEffect(() => {
-    const media = matchMedia("(prefers-reduced-motion: reduce)");
-    function change() {
-      if (
-        !manual.current &&
-        requestedMotion !== "full" &&
-        requestedMotion !== "off"
-      )
-        setMotion(!media.matches);
-    }
-    media.addEventListener("change", change);
-    return () => media.removeEventListener("change", change);
-  }, []);
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) =>
@@ -181,17 +153,7 @@ export default function App({ abertura: Abertura, metodo: MetodoPagina = Metodo 
       <Rodape
         openBrief={openBrief}
         motion={motion}
-        toggleMotion={() => {
-          manual.current = true;
-          const nextMotion = !motion;
-          setMotion(nextMotion);
-          try {
-            // Remember only this explicit preference, never briefing answers.
-            localStorage.setItem(motionPreferenceKey, nextMotion ? "on" : "off");
-          } catch {
-            // The control still works when browser storage is unavailable.
-          }
-        }}
+        toggleMotion={() => setMotion((active) => !active)}
       />
       {brief && (
         <Suspense fallback={null}>

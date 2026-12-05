@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { ArrowUpIcon } from "@phosphor-icons/react/dist/csr/ArrowUp";
-import { PhoneIcon } from "@phosphor-icons/react/dist/csr/Phone";
+import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/csr/WhatsappLogo";
 import { Ideia } from "./Ideia.jsx";
 import { CONTACT, FAQ } from "../src/content.js";
 import { Eyebrow, Icon, Mark } from "./interface.jsx";
@@ -248,9 +248,15 @@ export function Contato({ openBrief, motion }) {
             <button className="botao azul" onClick={openBrief}>
               Conte seu projeto
             </button>
-            <a href={CONTACT.href}>
-              <PhoneIcon size={18} />
-              {CONTACT.display}
+            <a
+              className="contato-whatsapp"
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Conversar no WhatsApp com a WinfraBR: ${CONTACT.display} (abre em nova aba)`}
+            >
+              <WhatsappLogoIcon size={21} aria-hidden="true" />
+              Conversar no WhatsApp
             </a>
           </div>
         </div>
@@ -290,7 +296,16 @@ export function Rodape({ openBrief, motion, toggleMotion }) {
           </nav>
           <div className="rodape-conversa">
             <h2>Fale com a gente</h2>
-            <a href={CONTACT.href}>{CONTACT.display}</a>
+            <a
+              className="rodape-whatsapp"
+              href={CONTACT.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`WhatsApp da WinfraBR: ${CONTACT.display} (abre em nova aba)`}
+            >
+              <WhatsappLogoIcon size={18} aria-hidden="true" />
+              WhatsApp
+            </a>
             <button onClick={openBrief}>Conte seu projeto</button>
           </div>
         </div>

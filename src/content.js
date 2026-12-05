@@ -2,6 +2,7 @@ export const CONTACT = {
   display: '(34) 99936-7010',
   plain: '+5534999367010',
   href: 'tel:+5534999367010',
+  whatsappHref: 'https://wa.me/5534999367010',
 };
 
 export const NAVIGATION = [

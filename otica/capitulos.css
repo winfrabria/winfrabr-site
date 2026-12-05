@@ -145,6 +145,17 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.contato-acoes > .contato-whatsapp {
+  color: #315df4;
+}
+.contato-whatsapp > svg,
+.rodape-whatsapp > svg {
+  flex-shrink: 0;
+}
+.rodape-conversa > .rodape-whatsapp {
+  gap: 7px;
+  min-height: 44px;
+}
 .rodape {
   background: #191c20;
   color: #f6f5ef;

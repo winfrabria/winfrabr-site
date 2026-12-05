@@ -19,7 +19,9 @@ npm.cmd run build:vercel
 npm.cmd run preview:vercel
 ```
 
-Abra `http://127.0.0.1:4397/`. A versão aprovada abre em `/`, como vai abrir no domínio. `?motion=full` força as animações para revisão, e `?motion=off` as pausa. Sem parâmetro, a página lembra a escolha explícita de ativar/pausar no rodapé; se ainda não houver escolha, respeita a preferência de movimento reduzido do visitante. Somente a preferência de animação é salva no navegador, nunca o briefing. A porta 4396 continua disponível para os estudos locais.
+Abra `http://127.0.0.1:4397/`. A versão aprovada abre em `/`, como vai abrir no domínio. A partir de 05/12/2026, por solicitação do proprietário, toda visita começa com animações ativas, inclusive com movimento reduzido configurado no sistema ou uma antiga preferência de pausa salva no navegador. O controle no rodapé pausa somente a página aberta; recarregar ou abrir outra aba reativa o movimento. O site não lê nem salva preferência de animação, e o briefing continua apenas em memória. Os parâmetros antigos `motion=full/off` não alteram esse comportamento. A porta 4396 continua disponível para os estudos locais.
+
+O contato e o rodapé oferecem WhatsApp pelo número comercial já existente, `(34) 99936-7010`, usando `https://wa.me/5534999367010`. Não há link de ligação na versão publicada. O acesso abre uma nova aba somente após clique do visitante, sem mensagem automática ou dados do briefing na URL.
 
 `build:vercel` gera `dist-vercel`, copia apenas os assets públicos necessários e verifica os limites iniciais de JavaScript e CSS. O `npm run build` antigo ainda pertence ao protótipo histórico, por isso a Vercel tem o comando final definido explicitamente.
 
