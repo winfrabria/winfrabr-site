@@ -1,0 +1,23 @@
+import { createRoot } from "react-dom/client";
+import "./base/site.css";
+import "./base/identidade.css";
+import "./base/editorial-comum.css";
+import "./base/capitulos.css";
+import "./base/revisao-capitulos.css";
+import "./base/selecionada/base.css";
+import "./base/selecionada/landing.css";
+import "./base/selecionada/institucional.css";
+import "./base/selecionada/selecionada.css";
+import "./base/selecionada/refinamentos.css";
+import "./base/selecionada/produtos.css";
+import "./base/selecionada/vitrine.css";
+import "./base/selecionada/objetos.css";
+import "./base/selecionada/bancada.css";
+import "./capa.css";
+import "./secoes.css";
+import "./novas.css";
+import "./revisao6.css";
+import "./solucoes.css";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(<App />);

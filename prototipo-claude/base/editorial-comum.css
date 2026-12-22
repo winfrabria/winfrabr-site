@@ -1,0 +1,98 @@
+.cabecalho {
+  background: var(--creme-editorial);
+  border-bottom: 1px solid #dcd9cf;
+}
+.cabecalho .nav-cta {
+  border-radius: 99px;
+}
+.nav-larga a {
+  position: relative;
+}
+.nav-larga a::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 8px;
+  height: 1px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.nav-larga a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+}
+[data-motion='on'] .nav-larga a::after {
+  transition: transform 0.18s ease;
+}
+.sec.perfil-estudio {
+  background: #f4f1eb;
+  padding-block: clamp(43px, 4.8vw, 80px);
+}
+.perfil-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 7vw, 130px);
+}
+.perfil-conversa {
+  max-width: 530px;
+}
+.perfil-conversa .assinatura-estudio {
+  display: grid;
+  justify-items: start;
+  gap: 9px;
+}
+.assinatura-estudio > span:first-child {
+  font: italic 400 clamp(42px, 3.7vw, 68px) / 0.96 var(--serif-editorial);
+  letter-spacing: -0.045em;
+  color: #2549ba;
+}
+.assinatura-estudio .marca {
+  width: min(100%, clamp(202px, 23vw, 376px));
+  height: auto;
+  aspect-ratio: 5.64;
+}
+.perfil-intro {
+  max-width: 31ch;
+  margin: 24px 0 10px;
+  font: 590 clamp(19px, 1.56vw, 26px) / 1.35 var(--body);
+  letter-spacing: -0.032em;
+}
+.perfil-corpo {
+  max-width: 48ch;
+  font-size: clamp(1rem, 1.12vw, 1.13rem);
+  line-height: 1.65;
+  color: #44453f;
+}
+.link-estudio {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 0.91rem;
+  font-weight: 650;
+  color: var(--deep);
+}
+.link-estudio:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.perfil-impressao {
+  width: 100%;
+  overflow: hidden;
+}
+.perfil-impressao img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.7067;
+  object-fit: cover;
+}
+.perfil-impressao {
+  border-radius: 4px;
+}
+@media (max-width: 700px) {
+  .perfil-layout {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}

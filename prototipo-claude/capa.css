@@ -1,0 +1,222 @@
+.landing {
+  --cabo: #254ff5;
+}
+.landing .cabecalho {
+  z-index: 20;
+}
+.abertura h1 {
+  font-size: clamp(44px, 5.75vw, 94px);
+}
+.abertura h1 .digitado > * {
+  display: block;
+  white-space: nowrap;
+}
+.landing .abertura h1 em {
+  line-height: 1;
+  margin-top: -0.04em;
+  padding-bottom: 0.1em;
+}
+.digitado i {
+  font-style: inherit;
+  position: relative;
+  visibility: hidden;
+}
+.digitado i[data-v] {
+  visibility: visible;
+}
+.digitado i[data-cursor]::after {
+  content: "";
+  position: absolute;
+  right: -0.09em;
+  bottom: 0.06em;
+  width: 0.055em;
+  height: 0.86em;
+  background: var(--blue);
+  animation: piscar 0.9s steps(1) infinite;
+}
+@keyframes piscar {
+  55% {
+    opacity: 0;
+  }
+}
+.proposta {
+  min-height: 4.8em;
+}
+[data-motion="on"] .proposta {
+  animation: trocar-texto 0.5s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes trocar-texto {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.atalhos {
+  margin-top: 26px;
+}
+.ligar-movimento {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #50535b;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ligar-movimento:hover {
+  color: var(--blue);
+}
+
+/* Tecla escolhida: fica abaixada e troca de cor. */
+.tecla .face-azul {
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+.tecla[data-ativa="true"] .face-azul {
+  opacity: 1;
+}
+.tecla > button small {
+  position: absolute;
+  top: 7%;
+  left: 9%;
+  font-size: 2cqw;
+  font-weight: 700;
+  color: #747985;
+  letter-spacing: 0;
+}
+.tecla > button {
+  transition: color 0.16s;
+  touch-action: manipulation;
+}
+/* A área de clique cobre a face inteira da tecla, não só o miolo. */
+.tecla:not(.enter) > button {
+  width: 21.2cqw;
+  height: 18.8cqw;
+}
+.tecla:not(.enter) > button:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+.tecla[data-ativa="true"] > button,
+.tecla[data-ativa="true"] > button:is(:hover, :focus-visible),
+.tecla[data-ativa="true"] > button small {
+  color: #fff;
+}
+.tecla[data-servico="training"] button {
+  font-size: 2.7cqw;
+}
+.tecla[data-ativa="true"] {
+  translate: 0 0.75cqw;
+}
+.tecla[data-baixa="true"],
+.tecla[data-baixa="true"]:hover {
+  translate: 0 1.6cqw;
+  transition-duration: 45ms;
+}
+[data-motion="off"] .tecla,
+[data-motion="off"] .teclado {
+  transform: none;
+}
+.dica-teclado {
+  transition: opacity 0.3s;
+}
+.dica-teclado[data-some="true"] {
+  opacity: 0;
+}
+.pulso {
+  stroke-dasharray: 5 200;
+  stroke-dashoffset: 5;
+  opacity: 0.95;
+  animation: correr 0.95s cubic-bezier(0.35, 0.05, 0.6, 1) forwards;
+}
+@keyframes correr {
+  to {
+    stroke-dashoffset: -62;
+  }
+}
+
+@media (max-width: 800px) {
+  .abertura h1 {
+    font-size: clamp(40px, 12.4vw, 70px);
+  }
+  .landing .abertura h1 em {
+    margin-top: 0;
+  }
+  .proposta {
+    margin-inline: auto;
+    min-height: 6.4em;
+  }
+  .abertura .limite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing .atalhos {
+    gap: 8px 18px;
+    flex-wrap: wrap;
+  }
+  .landing .atalhos .botao {
+    padding-inline: 20px;
+    font-size: 15px;
+  }
+  .atalhos a {
+    white-space: nowrap;
+  }
+  .tecla > button small {
+    display: none;
+  }
+  .tecla > button {
+    font-size: 3.48cqw;
+  }
+  .tecla[data-servico="training"] button {
+    font-size: 2.8cqw;
+  }
+}
+
+/* Revisão 8: capa um pouco mais firme. Rótulo igual ao das outras seções,
+   teclado maior com uma luz azul embaixo e o segundo link com cara de botão. */
+.landing .abertura .rotulo {
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: #2c303b;
+}
+@media (min-width: 1051px) {
+  .abertura .limite {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    min-height: min(calc(100svh - 150px), 820px);
+  }
+  .abertura .teclado {
+    width: 108%;
+    margin-right: -4%;
+  }
+}
+.abertura .teclado::before {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 10%;
+  top: 30%;
+  bottom: 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #254ff52e, transparent);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.abertura .proposta {
+  max-width: 42ch;
+  color: #3f434d;
+}
+.atalhos > a + a {
+  padding-inline: 20px;
+  border: 1px solid #11131924;
+  border-radius: 99px;
+  background: #ffffffb3;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+}
+.atalhos > a + a:hover {
+  border-color: var(--blue);
+}

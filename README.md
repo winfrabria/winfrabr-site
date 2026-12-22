@@ -1,5 +1,9 @@
 # Projeto Site — WinfraBR
 
+## Publicação — 22/12/2026
+
+Por decisão do proprietário, a produção passou a servir a versão de `prototipo-claude/`. O `vercel.json` gera essa pasta com `npx vite build --config prototipo-claude/vite.config.mjs` e publica `prototipo-claude/dist`. A versão de `otica/` e o `npm run build:vercel` continuam no repositório, sem ser publicados. Detalhes em [prototipo-claude/LEIA-ME.md](prototipo-claude/LEIA-ME.md).
+
 ## Publicação — 04/12/2026
 
 Site publicado em **[winfrabr-site.vercel.app](https://winfrabr-site.vercel.app/)**, a partir do repositório público [winfrabria/winfrabr-site](https://github.com/winfrabria/winfrabr-site). Build de produção concluído na Vercel. Os domínios `winfrabr.com.br` e `www.winfrabr.com.br` foram cadastrados, mas a validação de DNS continua pendente. O briefing permanece somente como prévia, sem enviar dados. Consulte o [estado da publicação](docs/PLANO-PUBLICACAO-20261204.md).

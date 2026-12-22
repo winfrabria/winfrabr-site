@@ -1,0 +1,657 @@
+/* Revisão 2 do protótipo: clientes, sobre, dúvidas e contato. */
+
+/* ---------- Clientes: logos em teclas ---------- */
+.marcas-teclas {
+  background: #fff;
+  border-block: 1px solid #191c2014;
+  padding-block: clamp(56px, 6.5vw, 104px);
+}
+.marcas-teclas-titulo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 24px clamp(30px, 6vw, 110px);
+  align-items: end;
+  margin-bottom: clamp(34px, 4vw, 60px);
+}
+.landing .marcas-teclas h2 {
+  font: 600 clamp(32px, 3.3vw, 54px) / 1.02 var(--body);
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  margin: 0;
+}
+.landing .marcas-teclas h2 em {
+  display: block;
+  font: italic 400 1.12em / 0.98 var(--serif-editorial);
+  letter-spacing: -0.035em;
+  color: var(--blue);
+}
+.marcas-teclas-titulo p {
+  max-width: 400px;
+  justify-self: end;
+  margin: 0;
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.55;
+  color: #5d6170;
+}
+.trilho-marcas {
+  width: min(calc(100% - 2 * var(--gutter)), var(--width));
+  margin-inline: auto;
+  padding-block: 4px 12px;
+}
+.trilho-marcas .fita {
+  display: flex;
+  width: max-content;
+}
+.trilho-marcas[data-cabe="true"] .fita {
+  width: 100%;
+}
+.marcas-teclas ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: clamp(14px, 1.8vw, 26px);
+}
+.trilho-marcas[data-cabe="true"] ul {
+  width: 100%;
+}
+.marcas-teclas li {
+  flex: 0 0 clamp(168px, 17vw, 250px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  justify-items: center;
+}
+.trilho-marcas[data-cabe="true"] li {
+  flex: 1 1 0;
+  max-width: 300px;
+}
+/* Com mais clientes do que cabe: esteira contínua, com as pontas esmaecidas. */
+.trilho-marcas[data-esteira="true"] {
+  width: 100%;
+  overflow-x: clip;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.trilho-marcas[data-esteira="true"] ul {
+  padding-right: clamp(14px, 1.8vw, 26px);
+}
+.trilho-marcas[data-esteira="true"] .fita {
+  animation: esteira calc(var(--total) * 3.2s) linear infinite;
+}
+.trilho-marcas[data-esteira="true"]:hover .fita {
+  animation-play-state: paused;
+}
+@keyframes esteira {
+  to {
+    translate: -50% 0;
+  }
+}
+/* Sem movimento e sem espaço: os logos quebram em linhas. */
+.trilho-marcas[data-cabe="false"][data-esteira="false"] .fita,
+.trilho-marcas[data-cabe="false"][data-esteira="false"] ul {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.marcas-teclas .tampa {
+  width: 100%;
+  aspect-ratio: 1.55;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  border-radius: clamp(18px, 1.7vw, 26px);
+  background: #fff;
+  border: 1px solid #191c2012;
+  box-shadow:
+    inset 0 -3px 0 #0000000a,
+    0 8px 0 #e1e2e7,
+    0 9px 0 #cfd1d8,
+    0 22px 30px -14px #14182866;
+  transition:
+    translate 0.16s cubic-bezier(0.3, 0.7, 0.3, 1),
+    box-shadow 0.16s;
+}
+.marcas-teclas li:hover .tampa {
+  translate: 0 3px;
+  box-shadow:
+    inset 0 -3px 0 #0000000a,
+    0 5px 0 #e1e2e7,
+    0 6px 0 #cfd1d8,
+    0 16px 24px -14px #14182866;
+}
+.marcas-teclas img {
+  width: auto;
+  max-width: 74%;
+  height: auto;
+  max-height: clamp(26px, 2.5vw, 40px);
+  object-fit: contain;
+}
+.marcas-teclas :is(img.hwn, img.mra) {
+  max-height: clamp(66px, 6.6vw, 104px);
+  border-radius: 10px;
+}
+.marcas-teclas small {
+  font-size: 13px;
+  font-weight: 620;
+  color: #7a7e8b;
+}
+[data-motion="on"] .marcas-teclas .tampa {
+  opacity: 0;
+  translate: 0 -34px;
+}
+[data-motion="on"] .marcas-teclas small {
+  opacity: 0;
+}
+[data-motion="on"] .marcas-teclas[data-entrou="true"] .tampa {
+  animation: tecla-cai 0.62s calc(var(--i) * 0.13s) cubic-bezier(0.25, 0.8, 0.3, 1) forwards;
+}
+[data-motion="on"] .marcas-teclas[data-entrou="true"] small {
+  animation: aparecer 0.5s calc(0.35s + var(--i) * 0.13s) ease forwards;
+}
+@keyframes tecla-cai {
+  0% {
+    opacity: 0;
+    translate: 0 -34px;
+  }
+  45% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  62% {
+    translate: 0 6px;
+    box-shadow:
+      inset 0 -3px 0 #0000000a,
+      0 2px 0 #e1e2e7,
+      0 3px 0 #cfd1d8,
+      0 10px 18px -12px #14182866;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes aparecer {
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 800px) {
+  .marcas-teclas-titulo {
+    grid-template-columns: 1fr;
+  }
+  .marcas-teclas-titulo p {
+    justify-self: start;
+  }
+  .marcas-teclas li {
+    flex-basis: 150px;
+  }
+}
+
+/* ---------- Soluções: a aba escolhida vira a tecla azul da capa ---------- */
+#solucoes .se-tabs button[role="tab"][aria-selected="true"] {
+  border-color: #1a3fd8;
+  background: linear-gradient(180deg, #3f65ff, #2147ea);
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 #ffffff4d,
+    0 2px 0 #0f2a9e,
+    0 14px 26px -12px #254ff5b3;
+}
+/* ---------- Sobre: assinatura, manifesto e princípios ---------- */
+.sobre-novo {
+  background: #fff;
+  padding-block: clamp(70px, 8.5vw, 140px);
+  overflow: clip;
+}
+.landing .prazer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 clamp(14px, 1.6vw, 28px);
+  margin: 0 0 clamp(40px, 5vw, 80px);
+  font: italic 400 clamp(64px, 9.6vw, 168px) / 0.9 var(--serif-editorial);
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+.prazer em {
+  font: inherit;
+  padding-right: 0.06em;
+}
+.prazer .marca {
+  display: inline-block;
+  width: clamp(230px, 31vw, 540px);
+  height: auto;
+  aspect-ratio: 5.1;
+}
+[data-motion="on"] .sobre-novo .prazer em {
+  clip-path: inset(-10% 100% -20% 0);
+}
+[data-motion="on"] .sobre-novo .prazer .marca {
+  opacity: 0;
+  translate: 0 30px;
+}
+[data-motion="on"] .sobre-novo[data-entrou="true"] .prazer em {
+  animation: escrever 1.15s cubic-bezier(0.5, 0.1, 0.3, 1) forwards;
+}
+[data-motion="on"] .sobre-novo[data-entrou="true"] .prazer .marca {
+  animation: subir-marca 0.7s 0.85s cubic-bezier(0.2, 1.3, 0.4, 1) forwards;
+}
+@keyframes escrever {
+  to {
+    clip-path: inset(-10% -5% -20% 0);
+  }
+}
+@keyframes subir-marca {
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.sobre-grade {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 6vw, 110px);
+  align-items: start;
+}
+.estacao-nova {
+  --giro: 1;
+  margin: 0;
+  position: sticky;
+  top: 120px;
+  perspective: 1100px;
+}
+.estacao-nova img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 26px;
+  box-shadow: 0 40px 70px -30px #0f2a9e8c;
+  transform: rotateX(calc((1 - var(--giro)) * 24deg)) rotateZ(calc((1 - var(--giro)) * -5deg)) scale(calc(0.9 + var(--giro) * 0.1));
+  transform-origin: 50% 100%;
+}
+.manifesto {
+  margin: 0;
+  font: 560 clamp(24px, 2.35vw, 40px) / 1.24 var(--body);
+  letter-spacing: -0.045em;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+.manifesto span {
+  transition: color 0.35s;
+}
+.manifesto[data-motion-texto="true"] span {
+  color: #cdd0d8;
+}
+.manifesto span[data-lida="true"] {
+  color: var(--ink);
+}
+.manifesto span[data-destaque][data-lida="true"] {
+  color: var(--blue);
+}
+.sobre-fecho {
+  margin: clamp(28px, 3vw, 44px) 0 0;
+  padding-top: 22px;
+  border-top: 1px solid #11131921;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.5;
+  color: #5d6170;
+}
+@media (max-width: 800px) {
+  .sobre-grade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .estacao-nova {
+    position: static;
+  }
+}
+
+/* ---------- Dúvidas: busca que filtra enquanto você escreve ---------- */
+.busca-duvida {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  margin-bottom: 18px;
+  padding: 0 10px 0 22px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #1113191f;
+  box-shadow:
+    0 5px 0 #e3e3df,
+    0 18px 34px -18px #1a1f3366;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+.busca-duvida:focus-within {
+  border-color: var(--blue);
+  box-shadow:
+    0 0 0 4px #254ff526,
+    0 5px 0 #e3e3df,
+    0 18px 34px -18px #1a1f3366;
+}
+.busca-duvida > svg {
+  flex: none;
+  width: 24px;
+  color: var(--blue);
+}
+.busca-duvida input {
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 600 clamp(18px, 1.45vw, 22px) / 1.2 var(--body);
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.busca-duvida input::placeholder {
+  color: #9a9eaa;
+}
+.busca-duvida input::-webkit-search-cancel-button {
+  display: none;
+}
+.busca-duvida button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #5d6170;
+}
+.busca-duvida button:hover {
+  background: #f0f1f5;
+  color: var(--ink);
+}
+.duvida mark {
+  background: linear-gradient(transparent 58%, #ffe16a 58%);
+  color: inherit;
+  padding: 0 1px;
+}
+.duvida .texto-pergunta {
+  flex: 1;
+}
+[data-motion="on"] .lista-duvidas .duvida {
+  animation: trocar-texto 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.sem-resposta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 20px;
+}
+.sem-resposta p {
+  margin: 0;
+  color: #5d6170;
+}
+.sem-resposta a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 650;
+  color: var(--deep);
+  overflow-wrap: anywhere;
+}
+.sem-resposta a:not(.botao):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sem-resposta[data-vazio="true"] {
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px dashed #11131933;
+}
+.sem-resposta[data-vazio="true"] p {
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.sem-resposta .botao {
+  padding-inline: 22px;
+  color: #fff;
+}
+
+/* ---------- Dúvidas: central de ajuda (busca, lista e resposta ao lado) ---------- */
+.central-duvidas .limite {
+  display: block;
+}
+.duvidas-topo {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px clamp(30px, 6vw, 110px);
+  align-items: end;
+  margin-bottom: clamp(28px, 3.4vw, 52px);
+}
+.landing .duvidas-topo h2 {
+  margin: 14px 0 0;
+}
+.duvidas-topo > p {
+  justify-self: end;
+  max-width: 40ch;
+  margin: 0;
+  line-height: 1.55;
+  color: var(--se-muted);
+}
+.central {
+  padding: clamp(14px, 1.6vw, 22px);
+  border-radius: 28px;
+  background: #fff;
+  border: 1px solid #1113191a;
+  box-shadow: 0 30px 60px -40px #1a1f3366;
+}
+.central .busca-duvida {
+  margin: 0;
+  box-shadow: none;
+  background: #f5f5f2;
+  border-color: transparent;
+}
+.central .busca-duvida:focus-within {
+  background: #fff;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px #254ff526;
+}
+.central-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(16px, 2.6vw, 40px);
+  padding: clamp(14px, 1.6vw, 22px) clamp(4px, 0.6vw, 10px) 4px;
+  min-height: 380px;
+}
+.indice {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.indice li + li {
+  border-top: 1px solid #11131914;
+}
+.indice button {
+  width: 100%;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  text-align: left;
+  font-size: clamp(16px, 1.15vw, 18px);
+  font-weight: 620;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+  color: #2c303b;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.indice button svg {
+  flex: none;
+  color: #a0a4b0;
+  transition:
+    translate 0.2s,
+    color 0.15s;
+}
+.indice button:hover {
+  background: #f5f6fa;
+}
+.indice li[data-atual="true"] {
+  border-color: transparent;
+}
+.indice li[data-atual="true"] + li {
+  border-color: transparent;
+}
+.indice li[data-atual="true"] button {
+  background: #edf1ff;
+  color: var(--deep);
+}
+.indice li[data-atual="true"] button svg {
+  color: var(--blue);
+  translate: 3px 0;
+}
+.indice mark {
+  background: linear-gradient(transparent 58%, #ffe16a 58%);
+  color: inherit;
+}
+.resposta-junto {
+  display: none;
+}
+.resposta-painel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: clamp(20px, 2.4vw, 36px);
+  border-radius: 20px;
+  background:
+    radial-gradient(#254ff514 0.9px, transparent 1px) center / 18px 18px,
+    #f7f8fc;
+}
+.resposta-conteudo h3 {
+  margin: 0 0 14px;
+  font: 600 clamp(24px, 2.1vw, 34px) / 1.12 var(--body);
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.resposta-conteudo p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: clamp(16px, 1.2vw, 19px);
+  line-height: 1.6;
+  color: #444955;
+}
+[data-motion="on"] .resposta-conteudo {
+  animation: trocar-texto 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.pergunte {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  margin-top: auto;
+  font-weight: 650;
+  color: var(--deep);
+}
+a.pergunte:not(.botao):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pergunte.botao {
+  padding-inline: 22px;
+  color: #fff;
+}
+.pergunte-visivel {
+  display: none;
+}
+.central-corpo[data-vazio="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 800px) {
+  .duvidas-topo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duvidas-topo > p {
+    justify-self: start;
+  }
+  .central {
+    margin-inline: calc(-0.5 * var(--gutter));
+    padding: 10px;
+    border-radius: 22px;
+  }
+  .central-corpo {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 10px 0 0;
+  }
+  .resposta-painel {
+    display: none;
+  }
+  .central-corpo[data-vazio="true"] .resposta-painel {
+    display: flex;
+  }
+  .resposta-junto:not([hidden]) {
+    display: block;
+    padding: 4px 16px 18px;
+  }
+  .resposta-junto p {
+    margin: 0;
+    line-height: 1.6;
+    color: #444955;
+  }
+  .indice li[data-atual="true"] {
+    background: #edf1ff;
+    border-radius: 14px;
+  }
+  .indice li[data-atual="true"] button svg {
+    rotate: 90deg;
+    translate: 0;
+  }
+  .pergunte-visivel {
+    display: inline-flex;
+    padding-inline: 16px;
+  }
+  .central-corpo[data-vazio="true"] .pergunte-visivel {
+    display: none;
+  }
+}
+.indice .texto-pergunta {
+  flex: 1;
+}
+
+/* ========== Revisão 4: regras do Hallmark e do Unslop ========== */
+/* Rótulo acima do título: tamanho de texto, sem caixa alta espaçada. */
+.landing .sobretitulo,
+.landing .se-kicker {
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.005em;
+  text-transform: none;
+}
+html,
+body {
+  overflow-x: clip;
+}
+/* Rede de segurança: se o site ainda não aplicou a escolha de movimento, segue o sistema. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="on"]) *,
+  html:not([data-motion="on"]) *::before,
+  html:not([data-motion="on"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media (max-width: 360px) {
+  .tecla-sol {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+}
